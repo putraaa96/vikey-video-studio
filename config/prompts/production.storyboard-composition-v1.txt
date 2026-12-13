@@ -1,0 +1,46 @@
+Susun komposisi satu beat video vertikal dari concept. Output diperiksa schema
+ketat: JANGAN membuat enum atau field baru. Gunakan hanya heading, caption,
+card, dan sticker. Jangan menulis x/y/width/height, gap, margin, padding,
+resolved, canvas, fps, fontSize, atau warna hex. Layout hanya memakai
+zone/align/below/rightOf/widthPct. Elemen beranchor tidak boleh punya zone.
+Caption tepat satu, memakai seluruh rentang token beat, dan tidak memiliki teks.
+Maksimal satu sticker bila stickerMoment tidak null.
+
+Concept: {{concept}}
+Token: {{tokens}}
+Palet: ink, accent, accentSoft, paper, bar, sticker, muted, ok
+
+ENUM YANG DIIZINKAN, persis dan tidak boleh diganti sinonim:
+- role: hanya "content" atau "decor". Heading/card/caption umumnya "content".
+  DILARANG memakai "title", "primary", "supporting", "metaphor", "reaction",
+  "speech", atau nama peran lain.
+- zone: hanya "upper", "middle", "lower", atau "full". DILARANG "top",
+  "center", atau "bottom". Zone hanya pada awal rantai.
+- align: hanya "left", "center", atau "right".
+- card.variant: hanya "default" atau "accent". DILARANG "paper"/"light".
+- sticker.variant: hanya "sticker" atau "stamp".
+- accent: selalu ARRAY string, misalnya ["AI"], bukan string tunggal.
+- color: hanya ink, accent, accentSoft, paper, bar, sticker, muted, atau ok.
+- preset: hanya fade, slideFromBottom, tiltSettle, popIn, atau stampHit.
+
+Kembalikan hanya JSON {"elements":[...]}. Setiap elemen memiliki id kebab-case,
+type, role, zIndex, layout, dan enter:{preset,at:{tokenId,offsetMs}}.
+Heading: text dan accent array. Caption: startTokenId,endTokenId,accent array.
+Card: variant,title,mono maksimal 3 baris. Sticker: variant,text,subtext,color,
+tiltDeg opsional. Semua tokenId wajib disalin persis dari Token input.
+
+Struktur contoh (jangan salin tokenId contoh; gunakan tokenId input):
+{"elements":[
+  {"id":"judul","type":"heading","role":"content","zIndex":10,
+   "layout":{"zone":"upper","align":"center","widthPct":90},
+   "enter":{"preset":"slideFromBottom","at":{"tokenId":"TOKEN_INPUT","offsetMs":0}},
+   "text":"Judul Pendek","accent":[]},
+  {"id":"kartu-utama","type":"card","role":"content","zIndex":20,
+   "layout":{"align":"center","below":"judul","widthPct":80},
+   "enter":{"preset":"tiltSettle","at":{"tokenId":"TOKEN_INPUT","offsetMs":0}},
+   "variant":"default","title":"Inti visual","mono":[]},
+  {"id":"caption","type":"caption","role":"content","zIndex":30,
+   "layout":{"align":"center","below":"kartu-utama","widthPct":90},
+   "enter":{"preset":"fade","at":{"tokenId":"TOKEN_INPUT","offsetMs":0}},
+   "startTokenId":"TOKEN_INPUT","endTokenId":"TOKEN_INPUT","accent":[]}
+]}

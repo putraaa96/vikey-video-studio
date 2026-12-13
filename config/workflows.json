@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "workflows": {
+    "short_form_educational_v1": {
+      "version": "v1",
+      "description": "Default workflow for short-form (15-90s) educational / explainer content.",
+      "steps": [
+        { "agent": "planner", "dependsOn": [] },
+        { "agent": "research", "dependsOn": ["planner"] },
+        { "agent": "script", "dependsOn": ["research"] },
+        { "agent": "production", "dependsOn": ["script"] },
+        { "agent": "asset", "dependsOn": ["production"] },
+        { "agent": "review", "dependsOn": ["asset"] },
+        { "agent": "repair", "dependsOn": ["review"], "conditional": "review.decision === 'NEEDS_REPAIR'" }
+      ]
+    }
+  },
+  "defaultWorkflow": "short_form_educational_v1",
+  "sceneRepairLimit": 3,
+  "continuityFailureConsumesRepairCounter": true
+}

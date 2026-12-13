@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "outDir": "dist",
+    "rootDir": ".",
+    "declaration": false,
+    "sourceMap": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": ["core/*"],
+      "@agents/*": ["agents/*"],
+      "@providers/*": ["providers/*"],
+      "@video/*": ["video/*"],
+      "@config/*": ["config/*"]
+    }
+  },
+  "include": [
+    "apps/**/*.ts",
+    "core/**/*.ts",
+    "agents/**/*.ts",
+    "providers/**/*.ts",
+    "video/**/*.ts",
+    "workers/**/*.ts",
+    "prisma/**/*.ts",
+    "remotion/src/templates/schema.ts",
+    "remotion/src/design/tokens.ts"
+  ],
+  "exclude": ["node_modules", "dist", "remotion"]
+}

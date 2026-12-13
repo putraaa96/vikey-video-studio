@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.6",
+  "_note": "All routes use the Vikey OpenAI-compatible gateway. Fast structured tasks use Gemini Flash. Storytelling (script) and repair use DeepSeek V4.1 Flash: A/B 2026-10-14 (scripts/ab-script.ts, storage/verification/script-ab) with prompt script v9 scored 23.4/30 vs Sonnet 5 + v8 16.2, at ~Rp11 vs ~Rp613 per script. Escalation (2nd+ repair attempt) uses DeepSeek V4.1 Flash too (2026-10-14, owner: no Sonnet/Opus tokens; Sonnet/Opus entries kept only for pricing of old cost events). NOT used: glm/glm-5.3-flash and deepseek/deepseek-v4-flash (reasoning eats the token budget -> HTTP 502 / 60-150 s). DeepSeek price = Vikey list price Rp1.350/Rp5.400 per MTok converted at ~Rp16.300/USD.",
+  "routing": {
+    "planner": { "provider": "openai", "model": "gemini/gemini-3.8-flash", "tier": "economy" },
+    "research": { "provider": "openai", "model": "gemini/gemini-3.8-flash", "tier": "economy" },
+    "storytelling": { "provider": "openai", "model": "deepseek/deepseek-v4.1-flash", "tier": "economy" },
+    "production_json": { "provider": "openai", "model": "gemini/gemini-3.8-flash", "tier": "economy" },
+    "asset_qa": { "provider": "openai", "model": "gemini/gemini-3.8-flash", "tier": "economy" },
+    "quality_review": { "provider": "openai", "model": "gemini/gemini-3.8-flash", "tier": "economy" },
+    "escalation": { "provider": "openai", "model": "deepseek/deepseek-v4.1-flash", "tier": "economy" },
+    "repair": { "provider": "openai", "model": "deepseek/deepseek-v4.1-flash", "tier": "economy" }
+  },
+  "agentTaskMap": {
+    "planner": "planner",
+    "research": "research",
+    "script": "storytelling",
+    "production": "production_json",
+    "asset": "asset_qa",
+    "review": "quality_review",
+    "repair": "repair",
+    "skit": "storytelling",
+    "skit_director": "production_json"
+  },
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gemini/gemini-3.8-flash",
+      "tier": "economy",
+      "capabilities": ["text", "json", "planning", "research", "qa"],
+      "inputPricePerMTok": 0.3,
+      "outputPricePerMTok": 2.5
+    },
+    {
+      "provider": "openai",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "tier": "economy",
+      "capabilities": ["text", "json", "storytelling", "repair"],
+      "inputPricePerMTok": 0.083,
+      "outputPricePerMTok": 0.331
+    },
+    {
+      "provider": "openai",
+      "model": "anthropic/claude-sonnet-5",
+      "tier": "premium",
+      "capabilities": ["text", "storytelling", "reasoning", "repair", "escalation"],
+      "inputPricePerMTok": 3.0,
+      "outputPricePerMTok": 15.0
+    },
+    {
+      "provider": "openai",
+      "model": "anthropic/claude-opus-4.8",
+      "tier": "premium",
+      "capabilities": ["text", "reasoning", "repair", "escalation"],
+      "inputPricePerMTok": 15.0,
+      "outputPricePerMTok": 75.0
+    }
+  ]
+}

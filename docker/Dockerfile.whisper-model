@@ -1,0 +1,13 @@
+# Model Whisper (faster-whisper) sebagai image tersendiri `vikey-whisper-model:1`.
+# Dibangun sekali; image dasar menyalinnya. Unduhan (Hugging Face) boleh GAGAL: image tetap
+# jadi dengan berkas WHISPER_UNAVAILABLE, dan alignment otomatis memakai heuristik.
+#   docker build -f docker/Dockerfile.whisper-model -t vikey-whisper-model:1 .
+FROM python:3.11-slim-bookworm AS dl
+ARG WHISPER_MODEL=base
+RUN mkdir -p /opt/whisper/models \
+  && ( pip install --no-cache-dir faster-whisper==1.0.3 \
+       && python -c "from faster_whisper import WhisperModel; WhisperModel('${WHISPER_MODEL}', device='cpu', compute_type='int8', download_root='/opt/whisper/models')" \
+     || ( rm -rf /opt/whisper/models/* && echo "unduhan model whisper gagal saat build" > /opt/whisper/models/WHISPER_UNAVAILABLE ) )
+
+FROM scratch
+COPY --from=dl /opt/whisper/models /opt/whisper/models

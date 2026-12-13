@@ -1,0 +1,376 @@
+{
+  "version": "2.0",
+  "sceneId": "golden-beat-04",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 4,
+    "startTokenId": "vo1:t19",
+    "endTokenId": "vo1:t22",
+    "vo": "dianalisis, dibongkar jadi segmen."
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "opacity": 1,
+      "enter": {
+        "preset": "wordStagger",
+        "at": {
+          "tokenId": "vo1:t19",
+          "offsetMs": 0
+        },
+        "durationMs": 620
+      },
+      "actions": [
+        {
+          "preset": "underlineDraw",
+          "at": {
+            "tokenId": "vo1:t20",
+            "offsetMs": 0
+          },
+          "durationMs": 1350
+        }
+      ],
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "heading",
+      "text": "jadi segmen",
+      "accent": [
+        "segmen"
+      ],
+      "fontSize": 110,
+      "color": "ink",
+      "maxLines": 3,
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 110,
+        "fontSizeAuthored": 110,
+        "lineCount": 1,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "step-1",
+      "role": "content",
+      "zIndex": 20,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t19",
+          "offsetMs": 0
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "below": "title",
+        "widthPct": 20
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "01",
+      "mono": [],
+      "bars": 2,
+      "resolved": {
+        "x": 66,
+        "y": 460,
+        "width": 190,
+        "height": 420,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "step-2",
+      "role": "content",
+      "zIndex": 21,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t20",
+          "offsetMs": 0
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "rightOf": "step-1",
+        "widthPct": 20
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "02",
+      "mono": [],
+      "bars": 2,
+      "resolved": {
+        "x": 292,
+        "y": 460,
+        "width": 190,
+        "height": 420,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "step-3",
+      "role": "content",
+      "zIndex": 22,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t20",
+          "offsetMs": 0
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "rightOf": "step-2",
+        "widthPct": 20
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "03",
+      "mono": [],
+      "bars": 2,
+      "resolved": {
+        "x": 518,
+        "y": 460,
+        "width": 190,
+        "height": 420,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "step-4",
+      "role": "content",
+      "zIndex": 23,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t21",
+          "offsetMs": 0
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "rightOf": "step-3",
+        "widthPct": 20
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "04",
+      "mono": [],
+      "bars": 2,
+      "resolved": {
+        "x": 744,
+        "y": 460,
+        "width": 190,
+        "height": 420,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "result",
+      "role": "content",
+      "zIndex": 30,
+      "opacity": 1,
+      "enter": {
+        "preset": "tiltSettle",
+        "at": {
+          "tokenId": "vo1:t21",
+          "offsetMs": 150
+        },
+        "durationMs": 450,
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "below": "step-1",
+        "widthPct": 60
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "accent",
+      "title": "SEG 01",
+      "mono": [
+        "prompt per segmen"
+      ],
+      "bars": 0,
+      "resolved": {
+        "x": 66,
+        "y": 970,
+        "width": 569,
+        "height": 170,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "conn",
+      "role": "content",
+      "zIndex": 15,
+      "opacity": 1,
+      "enter": {
+        "preset": "drawLine",
+        "at": {
+          "tokenId": "vo1:t21",
+          "offsetMs": 0
+        },
+        "durationMs": 500
+      },
+      "actions": [],
+      "type": "connector",
+      "from": {
+        "id": "step-1",
+        "anchor": "bottom"
+      },
+      "to": {
+        "id": "result",
+        "anchor": "top"
+      },
+      "shape": "elbow",
+      "color": "accent",
+      "widthPx": 6,
+      "resolved": {
+        "x": 161,
+        "y": 880,
+        "width": 190,
+        "height": 90,
+        "points": [
+          {
+            "x": 161,
+            "y": 880
+          },
+          {
+            "x": 350.5,
+            "y": 880
+          },
+          {
+            "x": 350.5,
+            "y": 970
+          }
+        ]
+      }
+    },
+    {
+      "id": "caption",
+      "role": "content",
+      "zIndex": 45,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t19",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [
+        {
+          "preset": "wordPop",
+          "at": {
+            "tokenId": "vo1:t19",
+            "offsetMs": 0
+          },
+          "durationMs": 160
+        }
+      ],
+      "layout": {
+        "align": "center",
+        "below": "result"
+      },
+      "layoutDetached": false,
+      "type": "caption",
+      "startTokenId": "vo1:t19",
+      "endTokenId": "vo1:t22",
+      "accent": [],
+      "fontSize": 44,
+      "resolved": {
+        "x": 66,
+        "y": 1220,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 44,
+        "fontSizeAuthored": 44,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t19",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "tag",
+      "text": "BOT TELEGRAM",
+      "fontSize": 30,
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44,
+        "rotation": 0,
+        "fontSize": 30,
+        "fontSizeAuthored": 30,
+        "lineCount": 1,
+        "textWidth": 260,
+        "textHeight": 44
+      }
+    }
+  ]
+}

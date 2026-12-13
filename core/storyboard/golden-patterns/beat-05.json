@@ -1,0 +1,357 @@
+{
+  "version": "2.0",
+  "sceneId": "golden-beat-05",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 5,
+    "startTokenId": "vo1:t23",
+    "endTokenId": "vo1:t30",
+    "vo": "Pilih replikasi pakai kredit, file prompt siap digunakan."
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "opacity": 1,
+      "enter": {
+        "preset": "maskReveal",
+        "at": {
+          "tokenId": "vo1:t23",
+          "offsetMs": 0
+        },
+        "durationMs": 1050
+      },
+      "actions": [
+        {
+          "preset": "underlineDraw",
+          "at": {
+            "tokenId": "vo1:t25",
+            "offsetMs": 0
+          },
+          "durationMs": 1350
+        }
+      ],
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "heading",
+      "text": "Pilih replikasi",
+      "accent": [
+        "replikasi"
+      ],
+      "fontSize": 110,
+      "color": "ink",
+      "maxLines": 3,
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 110,
+        "fontSizeAuthored": 110,
+        "lineCount": 1,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "node-1",
+      "role": "content",
+      "zIndex": 20,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t24",
+          "offsetMs": 0
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "below": "title",
+        "widthPct": 59
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "Segmen",
+      "mono": [
+        "SEG 01-04"
+      ],
+      "bars": 0,
+      "resolved": {
+        "x": 66,
+        "y": 440,
+        "width": 559,
+        "height": 170,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "node-2",
+      "role": "content",
+      "zIndex": 21,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t25",
+          "offsetMs": 0
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "right",
+        "below": "node-1",
+        "widthPct": 59
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "Replikasi",
+      "mono": [
+        "pakai kredit"
+      ],
+      "bars": 0,
+      "resolved": {
+        "x": 455,
+        "y": 700,
+        "width": 559,
+        "height": 170,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "conn-1",
+      "role": "content",
+      "zIndex": 15,
+      "opacity": 1,
+      "enter": {
+        "preset": "drawLine",
+        "at": {
+          "tokenId": "vo1:t25",
+          "offsetMs": 0
+        },
+        "durationMs": 500
+      },
+      "actions": [],
+      "type": "connector",
+      "from": {
+        "id": "node-1",
+        "anchor": "bottom"
+      },
+      "to": {
+        "id": "node-2",
+        "anchor": "top"
+      },
+      "shape": "elbow",
+      "color": "accent",
+      "widthPx": 6,
+      "resolved": {
+        "x": 346,
+        "y": 610,
+        "width": 389,
+        "height": 90,
+        "points": [
+          {
+            "x": 345.5,
+            "y": 610
+          },
+          {
+            "x": 734.5,
+            "y": 610
+          },
+          {
+            "x": 734.5,
+            "y": 700
+          }
+        ]
+      }
+    },
+    {
+      "id": "node-3",
+      "role": "content",
+      "zIndex": 22,
+      "opacity": 1,
+      "enter": {
+        "preset": "perspectiveTilt",
+        "at": {
+          "tokenId": "vo1:t27",
+          "offsetMs": 0
+        },
+        "durationMs": 450
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "below": "node-2",
+        "widthPct": 59
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "prompts.json",
+      "mono": [
+        "\"prompt\": \"...\""
+      ],
+      "bars": 0,
+      "resolved": {
+        "x": 66,
+        "y": 960,
+        "width": 559,
+        "height": 170,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "conn-2",
+      "role": "content",
+      "zIndex": 15,
+      "opacity": 1,
+      "enter": {
+        "preset": "drawLine",
+        "at": {
+          "tokenId": "vo1:t27",
+          "offsetMs": 0
+        },
+        "durationMs": 500
+      },
+      "actions": [],
+      "type": "connector",
+      "from": {
+        "id": "node-2",
+        "anchor": "bottom"
+      },
+      "to": {
+        "id": "node-3",
+        "anchor": "top"
+      },
+      "shape": "elbow",
+      "color": "accent",
+      "widthPx": 6,
+      "resolved": {
+        "x": 346,
+        "y": 870,
+        "width": 389,
+        "height": 90,
+        "points": [
+          {
+            "x": 734.5,
+            "y": 870
+          },
+          {
+            "x": 345.5,
+            "y": 870
+          },
+          {
+            "x": 345.5,
+            "y": 960
+          }
+        ]
+      }
+    },
+    {
+      "id": "caption",
+      "role": "content",
+      "zIndex": 45,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t23",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [
+        {
+          "preset": "wordPop",
+          "at": {
+            "tokenId": "vo1:t23",
+            "offsetMs": 0
+          },
+          "durationMs": 160
+        }
+      ],
+      "layout": {
+        "align": "center",
+        "below": "node-3"
+      },
+      "layoutDetached": false,
+      "type": "caption",
+      "startTokenId": "vo1:t23",
+      "endTokenId": "vo1:t30",
+      "accent": [],
+      "fontSize": 44,
+      "resolved": {
+        "x": 66,
+        "y": 1210,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 44,
+        "fontSizeAuthored": 44,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t23",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "tag",
+      "text": "BOT TELEGRAM",
+      "fontSize": 30,
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44,
+        "rotation": 0,
+        "fontSize": 30,
+        "fontSizeAuthored": 30,
+        "lineCount": 1,
+        "textWidth": 260,
+        "textHeight": 44
+      }
+    }
+  ]
+}

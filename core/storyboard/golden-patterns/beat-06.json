@@ -1,0 +1,311 @@
+{
+  "version": "2.0",
+  "sceneId": "golden-beat-06",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 6,
+    "startTokenId": "vo1:t31",
+    "endTokenId": "vo1:t36",
+    "vo": "Tips: pindahin prompt ke Google Flow,"
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "opacity": 1,
+      "enter": {
+        "preset": "wordStagger",
+        "at": {
+          "tokenId": "vo1:t31",
+          "offsetMs": 0
+        },
+        "durationMs": 620
+      },
+      "actions": [
+        {
+          "preset": "underlineDraw",
+          "at": {
+            "tokenId": "vo1:t33",
+            "offsetMs": 0
+          },
+          "durationMs": 1350
+        }
+      ],
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "heading",
+      "text": "Tips: bawa ke Google Flow",
+      "accent": [
+        "Google Flow"
+      ],
+      "fontSize": 110,
+      "color": "ink",
+      "maxLines": 3,
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 225,
+        "rotation": 0,
+        "fontSize": 110,
+        "fontSizeAuthored": 110,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 225
+      }
+    },
+    {
+      "id": "tip",
+      "role": "content",
+      "zIndex": 40,
+      "opacity": 1,
+      "enter": {
+        "preset": "popIn",
+        "at": {
+          "tokenId": "vo1:t31",
+          "offsetMs": 0
+        },
+        "durationMs": 250
+      },
+      "actions": [],
+      "layout": {
+        "align": "center",
+        "below": "title",
+        "widthPct": 70,
+        "tiltDeg": -2
+      },
+      "layoutDetached": false,
+      "type": "sticker",
+      "variant": "sticker",
+      "text": "tip: pindahin prompt",
+      "color": "sticker",
+      "rotationDeg": -2,
+      "resolved": {
+        "x": 300,
+        "y": 535,
+        "width": 480,
+        "height": 190,
+        "rotation": -2,
+        "lineCount": 4,
+        "textWidth": 480,
+        "textHeight": 190
+      }
+    },
+    {
+      "id": "target",
+      "role": "content",
+      "zIndex": 20,
+      "opacity": 1,
+      "enter": {
+        "preset": "maskReveal",
+        "at": {
+          "tokenId": "vo1:t34",
+          "offsetMs": 0
+        },
+        "durationMs": 1050
+      },
+      "actions": [],
+      "layout": {
+        "align": "center",
+        "below": "tip"
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "Google Flow",
+      "mono": [
+        "tempel prompt di sini|"
+      ],
+      "bars": 0,
+      "resolved": {
+        "x": 66,
+        "y": 785,
+        "width": 948,
+        "height": 170,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "source",
+      "role": "content",
+      "zIndex": 22,
+      "opacity": 1,
+      "enter": {
+        "preset": "tiltSettle",
+        "at": {
+          "tokenId": "vo1:t33",
+          "offsetMs": 0
+        },
+        "durationMs": 450,
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      },
+      "actions": [],
+      "layout": {
+        "align": "center",
+        "below": "target",
+        "widthPct": 60
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "accent",
+      "title": "prompts.json",
+      "mono": [
+        "tempel (Ctrl+V)"
+      ],
+      "bars": 0,
+      "resolved": {
+        "x": 256,
+        "y": 1045,
+        "width": 569,
+        "height": 170,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "conn",
+      "role": "content",
+      "zIndex": 15,
+      "opacity": 1,
+      "enter": {
+        "preset": "drawLine",
+        "at": {
+          "tokenId": "vo1:t35",
+          "offsetMs": 0
+        },
+        "durationMs": 500
+      },
+      "actions": [],
+      "type": "connector",
+      "from": {
+        "id": "source",
+        "anchor": "top"
+      },
+      "to": {
+        "id": "target",
+        "anchor": "bottom"
+      },
+      "shape": "straight",
+      "color": "accent",
+      "widthPx": 6,
+      "resolved": {
+        "x": 540,
+        "y": 955,
+        "width": 1,
+        "height": 90,
+        "points": [
+          {
+            "x": 540.5,
+            "y": 1045
+          },
+          {
+            "x": 540,
+            "y": 955
+          }
+        ]
+      }
+    },
+    {
+      "id": "caption",
+      "role": "content",
+      "zIndex": 45,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t31",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [
+        {
+          "preset": "wordPop",
+          "at": {
+            "tokenId": "vo1:t31",
+            "offsetMs": 0
+          },
+          "durationMs": 160
+        }
+      ],
+      "layout": {
+        "align": "center",
+        "below": "source"
+      },
+      "layoutDetached": false,
+      "type": "caption",
+      "startTokenId": "vo1:t31",
+      "endTokenId": "vo1:t36",
+      "accent": [],
+      "fontSize": 44,
+      "resolved": {
+        "x": 66,
+        "y": 1295,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 44,
+        "fontSizeAuthored": 44,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t31",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "tag",
+      "text": "BOT TELEGRAM",
+      "fontSize": 30,
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44,
+        "rotation": 0,
+        "fontSize": 30,
+        "fontSizeAuthored": 30,
+        "lineCount": 1,
+        "textWidth": 260,
+        "textHeight": 44
+      }
+    }
+  ]
+}

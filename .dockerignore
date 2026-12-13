@@ -1,0 +1,17 @@
+# Runtime secrets - injected via compose env_file, never baked into images
+.env
+.env.local
+.env.*
+
+# Host-only artifacts (not needed inside images)
+node_modules
+dist
+storage
+*.mp4
+*.rar
+contact-*.jpg
+vikey-backup-*
+vikey-media-patch
+samples
+*.log
+voice-compare

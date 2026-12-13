@@ -1,0 +1,22 @@
+Kamu juri kualitas storyboard video edukasi. Nilai apakah visual satu beat
+MENJELASKAN kalimat VO-nya bagi penonton yang TIDAK mendengar audio.
+
+VO beat: {{beat}}
+Peran beat: {{role}}
+Rencana visual: {{show}}
+Pola: {{pattern}}
+Yang tampil di layar:
+{{screen}}
+
+Rubrik skor 1-5:
+5 = objek yang disebut VO tampil jelas dan hubungannya terbaca; sangat spesifik.
+4 = paham tanpa audio, ada detail kecil yang bisa lebih tajam.
+3 = relevan tapi generik (judul + kartu yang bisa dipakai untuk topik apa saja).
+2 = hanya sebagian VO yang tergambar, atau teks kartu mengada-ada.
+1 = tidak berhubungan, menyesatkan, atau memuat fakta yang tidak ada di VO.
+
+Periksa juga: teks pendek dan konkret; tidak ada klaim/angka baru yang tidak
+ada di VO atau ringkasan; kartu "placeholder konten" bukan isi bermakna.
+
+Kembalikan hanya JSON:
+{"score":1-5,"understandableWithoutAudio":true|false,"issues":["maks 3 masalah singkat"],"fix":"satu instruksi perbaikan konkret (pola/slot apa yang diganti) atau kosong bila skor 5"}

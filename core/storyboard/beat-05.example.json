@@ -1,0 +1,357 @@
+{
+  "version": "2.0",
+  "sceneId": "demo-beat-05",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 5,
+    "label": "Replikasi pakai kredit",
+    "startTokenId": "vo1:t23",
+    "endTokenId": "vo1:t30",
+    "vo": "Pilih replikasi pakai kredit, file prompt siap digunakan."
+  },
+  "concept": {
+    "noun": "file prompt",
+    "verb": "pilih replikasi",
+    "metaphor": "tiga kartu terhubung garis merah: segmen → replikasi (pill kredit ditekan) → prompts.json menyala",
+    "keywordTokenId": "vo1:t26"
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "type": "heading",
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 130
+      },
+      "text": "Pilih replikasi",
+      "accent": [
+        "replikasi"
+      ],
+      "enter": {
+        "preset": "slideFromBottom",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t23"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "id": "card-segmen",
+      "role": "content",
+      "zIndex": 20,
+      "layout": {
+        "align": "left",
+        "below": "title",
+        "widthPct": 59
+      },
+      "resolved": {
+        "x": 66,
+        "y": 440,
+        "width": 560,
+        "height": 170
+      },
+      "variant": "default",
+      "title": "Segmen",
+      "mono": [
+        "SEG 01–04"
+      ],
+      "enter": {
+        "preset": "tiltSettle",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t23"
+        },
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      }
+    },
+    {
+      "type": "connector",
+      "id": "conn-1",
+      "role": "content",
+      "zIndex": 15,
+      "from": {
+        "id": "card-segmen",
+        "anchor": "bottom"
+      },
+      "to": {
+        "id": "card-replikasi",
+        "anchor": "top"
+      },
+      "shape": "elbow",
+      "color": "accent",
+      "widthPx": 6,
+      "resolved": {
+        "x": 346,
+        "y": 610,
+        "width": 388,
+        "height": 90,
+        "points": [
+          {
+            "x": 346,
+            "y": 610
+          },
+          {
+            "x": 346,
+            "y": 655
+          },
+          {
+            "x": 734,
+            "y": 655
+          },
+          {
+            "x": 734,
+            "y": 700
+          }
+        ]
+      },
+      "enter": {
+        "preset": "drawLine",
+        "durationMs": 500,
+        "at": {
+          "tokenId": "vo1:t24"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "id": "card-replikasi",
+      "role": "content",
+      "zIndex": 20,
+      "layout": {
+        "align": "right",
+        "below": "card-segmen",
+        "widthPct": 59
+      },
+      "resolved": {
+        "x": 454,
+        "y": 700,
+        "width": 560,
+        "height": 190
+      },
+      "variant": "default",
+      "title": "Replikasi",
+      "enter": {
+        "preset": "tiltSettle",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t24",
+          "offsetMs": 200
+        },
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      }
+    },
+    {
+      "type": "button",
+      "id": "pill-kredit",
+      "role": "content",
+      "parentId": "card-replikasi",
+      "zIndex": 30,
+      "layout": {
+        "zone": "lower",
+        "align": "center"
+      },
+      "resolved": {
+        "x": 490,
+        "y": 790,
+        "width": 300,
+        "height": 72
+      },
+      "label": "pakai kredit",
+      "variant": "pill",
+      "color": "accent",
+      "enter": {
+        "preset": "fade",
+        "durationMs": 250,
+        "at": {
+          "tokenId": "vo1:t24",
+          "offsetMs": 500
+        }
+      },
+      "actions": [
+        {
+          "preset": "press",
+          "durationMs": 250,
+          "at": {
+            "tokenId": "vo1:t26"
+          }
+        }
+      ]
+    },
+    {
+      "type": "connector",
+      "id": "conn-2",
+      "role": "content",
+      "zIndex": 15,
+      "from": {
+        "id": "card-replikasi",
+        "anchor": "bottom"
+      },
+      "to": {
+        "id": "card-file",
+        "anchor": "top"
+      },
+      "shape": "elbow",
+      "color": "accent",
+      "widthPx": 6,
+      "resolved": {
+        "x": 540,
+        "y": 890,
+        "width": 194,
+        "height": 90,
+        "points": [
+          {
+            "x": 734,
+            "y": 890
+          },
+          {
+            "x": 734,
+            "y": 935
+          },
+          {
+            "x": 540,
+            "y": 935
+          },
+          {
+            "x": 540,
+            "y": 980
+          }
+        ]
+      },
+      "enter": {
+        "preset": "drawLine",
+        "durationMs": 500,
+        "at": {
+          "tokenId": "vo1:t27"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "id": "card-file",
+      "role": "content",
+      "zIndex": 20,
+      "layout": {
+        "align": "center",
+        "below": "card-replikasi"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 980,
+        "width": 948,
+        "height": 280
+      },
+      "variant": "accent",
+      "title": "prompts.json",
+      "mono": [
+        "\"prompt\": \"...\"",
+        "\"voiceOver\": \"...\""
+      ],
+      "enter": {
+        "preset": "tiltSettle",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t27",
+          "offsetMs": 150
+        },
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      },
+      "actions": [
+        {
+          "preset": "glow",
+          "durationMs": 600,
+          "at": {
+            "tokenId": "vo1:t29"
+          },
+          "params": {
+            "intensity": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "caption",
+      "id": "caption",
+      "role": "content",
+      "zIndex": 40,
+      "layout": {
+        "align": "center",
+        "below": "card-file"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 1340,
+        "width": 948,
+        "height": 130
+      },
+      "accent": [
+        "kredit"
+      ],
+      "enter": {
+        "preset": "fade",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t23"
+        }
+      },
+      "startTokenId": "vo1:t23",
+      "endTokenId": "vo1:t30"
+    },
+    {
+      "type": "tag",
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44
+      },
+      "text": "BOT TELEGRAM",
+      "enter": {
+        "preset": "fade",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t23"
+        }
+      }
+    }
+  ]
+}

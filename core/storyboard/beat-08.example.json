@@ -1,0 +1,237 @@
+{
+  "version": "2.0",
+  "sceneId": "demo-beat-08",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 8,
+    "label": "Hasil lebih dekat",
+    "startTokenId": "vo1:t43",
+    "endTokenId": "vo1:t48",
+    "vo": "Hasilnya lebih dekat ke pola referensi."
+  },
+  "concept": {
+    "noun": "hasil vs referensi",
+    "verb": "mendekati",
+    "metaphor": "dua kartu bergeser lalu terkunci sejajar; stempel hijau menghantam di kata 'dekat'",
+    "keywordTokenId": "vo1:t45"
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "type": "heading",
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 230
+      },
+      "text": "Hasilnya lebih dekat",
+      "accent": [
+        "dekat"
+      ],
+      "enter": {
+        "preset": "slideFromBottom",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t43"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "id": "card-ref",
+      "role": "content",
+      "zIndex": 20,
+      "layout": {
+        "align": "left",
+        "below": "title",
+        "widthPct": 48
+      },
+      "resolved": {
+        "x": 66,
+        "y": 560,
+        "width": 456,
+        "height": 420
+      },
+      "variant": "default",
+      "title": "Referensi",
+      "bars": 5,
+      "enter": {
+        "preset": "tiltSettle",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t43"
+        },
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      },
+      "actions": [
+        {
+          "preset": "alignLock",
+          "durationMs": 450,
+          "at": {
+            "tokenId": "vo1:t44"
+          },
+          "params": {
+            "fromOffsetY": -24,
+            "fromTiltDeg": -3
+          }
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "id": "card-hasil",
+      "role": "content",
+      "zIndex": 21,
+      "layout": {
+        "align": "right",
+        "rightOf": "card-ref",
+        "widthPct": 48
+      },
+      "resolved": {
+        "x": 558,
+        "y": 560,
+        "width": 456,
+        "height": 420
+      },
+      "variant": "default",
+      "title": "Hasil",
+      "bars": 5,
+      "enter": {
+        "preset": "tiltSettle",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t43",
+          "offsetMs": 150
+        },
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      },
+      "actions": [
+        {
+          "preset": "alignLock",
+          "durationMs": 450,
+          "at": {
+            "tokenId": "vo1:t44"
+          },
+          "params": {
+            "fromOffsetY": 36,
+            "fromTiltDeg": 3
+          }
+        }
+      ]
+    },
+    {
+      "type": "sticker",
+      "id": "stamp-dekat",
+      "role": "content",
+      "zIndex": 40,
+      "layout": {
+        "align": "center",
+        "below": "card-ref",
+        "tiltDeg": -6
+      },
+      "resolved": {
+        "x": 300,
+        "y": 1040,
+        "width": 480,
+        "height": 190,
+        "rotation": -6
+      },
+      "variant": "stamp",
+      "text": "lebih dekat ✓",
+      "subtext": "bukan hasil identik",
+      "color": "ok",
+      "rotationDeg": -6,
+      "enter": {
+        "preset": "stampHit",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t45"
+        },
+        "params": {
+          "fromScale": 2.2,
+          "shakePx": 6
+        }
+      }
+    },
+    {
+      "type": "caption",
+      "id": "caption",
+      "role": "content",
+      "zIndex": 45,
+      "layout": {
+        "align": "center",
+        "below": "stamp-dekat"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 1340,
+        "width": 948,
+        "height": 130
+      },
+      "accent": [
+        "dekat"
+      ],
+      "enter": {
+        "preset": "fade",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t43"
+        }
+      },
+      "startTokenId": "vo1:t43",
+      "endTokenId": "vo1:t48"
+    },
+    {
+      "type": "tag",
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44
+      },
+      "text": "BOT TELEGRAM",
+      "enter": {
+        "preset": "fade",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t43"
+        }
+      }
+    }
+  ]
+}

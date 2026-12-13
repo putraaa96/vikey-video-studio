@@ -1,0 +1,623 @@
+// Vikey Video Studio - Prisma schema
+// Postgres schema implementing the full data model described in the architecture spec.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// USERS
+// ============================================================
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  videoJobs   VideoJob[]
+  costEvents  CostEvent[]
+  budgetUsage BudgetUsageDaily[]
+
+  @@map("users")
+}
+
+// ============================================================
+// VIDEO JOBS + STATE MACHINE
+// ============================================================
+enum JobState {
+  CREATED
+  PLANNING
+  GENERATING
+  VALIDATING_JSON
+  ASSET_PROCESSING
+  VOICE_PROCESSING
+  RENDERING
+  QUALITY_REVIEW
+  SCENE_REPAIR
+  CONTINUITY_CHECK
+  READY_TO_RENDER
+  HUMAN_REVIEW_REQUIRED
+  DONE
+  FAILED
+}
+
+model VideoJob {
+  id             String   @id @default(uuid())
+  userId         String?  @map("user_id")
+  title          String
+  audience       String?
+  topic          String
+  durationTarget String?  @map("duration_target") // "auto" or seconds as string
+  state          JobState @default(CREATED)
+  workflowVersion String  @default("v1") @map("workflow_version")
+  budgetPool     String   @default("economy") @map("budget_pool") // economy | premium
+  // Tahap E: preset gaya per job (key + snapshot config saat job dibuat,
+  // agar hasil bisa direproduksi meski preset diedit/hapus).
+  stylePresetKey  String? @map("style_preset_key")
+  stylePresetJson Json?   @map("style_preset_json")
+  // Fase 1 (PROMPT-v2): brief opsional per job (audiens, satu pesan, CTA
+  // berbasis data). Job tanpa brief tetap jalan dengan CTA bawaan aman.
+  brief          Json?
+  // Opsi maskot per job (form Buat). Default true; false = SEMUA scene motion
+  // dirender tanpa maskot (override deterministik di production agent v4).
+  useMascot      Boolean  @default(true) @map("use_mascot")
+  // Skit Studio: "STANDARD" = pipeline video lama; "SKIT" = skit komedi dua
+  // tokoh (core/skit/workflow.ts). `skit` = masukan (pola, premis) + hasil
+  // tiap tahap (naskah, arahan) agar job bisa diperiksa/diulang.
+  jobType        String   @default("STANDARD") @map("job_type")
+  skit           Json?
+  finalVideoPath String?  @map("final_video_path")
+  errorMessage   String?  @map("error_message")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user  User? @relation(fields: [userId], references: [id])
+
+  agentTasks   AgentTask[]
+  scenes       Scene[]
+  reviews      Review[]
+  humanReviews HumanReview[]
+  costEvents   CostEvent[]
+  executionPlans TaskExecutionPlan[]
+  batchItems   BatchQueueItem[]
+  jobLogs      JobLog[]
+  rating       VideoRating?
+  storyboardVersions StoryboardVersion[]
+  storyboardEvents StoryboardEvent[]
+  videoLockSnapshots VideoLockSnapshot[]
+  storyboardComments StoryboardComment[]
+
+  @@map("video_jobs")
+  @@index([state])
+}
+
+// ============================================================
+// AGENT TASKS / OUTPUTS
+// ============================================================
+enum AgentTaskStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+  RETRYING
+}
+
+model AgentTask {
+  id            String          @id @default(uuid())
+  videoJobId    String          @map("video_job_id")
+  agentName     String          @map("agent_name") // planner | research | script | production | asset | review | repair
+  taskHash      String          @map("task_hash")
+  status        AgentTaskStatus @default(PENDING)
+  attemptNumber Int             @default(1) @map("attempt_number")
+  maxAttempts   Int             @default(3) @map("max_attempts")
+  modelUsed     String?         @map("model_used")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+
+  videoJob VideoJob      @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+  outputs  AgentOutput[]
+
+  @@map("agent_tasks")
+  @@index([videoJobId])
+  @@index([taskHash])
+}
+
+// task fingerprint = hash(input + workflow_version + prompt_version + model_version + schema_version)
+model AgentOutput {
+  id             String   @id @default(uuid())
+  agentTaskId    String   @map("agent_task_id")
+  taskHash       String   @map("task_hash")
+  attemptNumber  Int      @map("attempt_number")
+  workflowVersion String  @map("workflow_version")
+  promptVersion  String   @map("prompt_version")
+  modelVersion   String   @map("model_version")
+  schemaVersion  String   @map("schema_version")
+  outputJson     Json     @map("output_json")
+  isValid        Boolean  @default(true) @map("is_valid")
+  errorMessage   String?  @map("error_message")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  agentTask AgentTask @relation(fields: [agentTaskId], references: [id], onDelete: Cascade)
+
+  @@map("agent_outputs")
+  @@unique([taskHash, attemptNumber])
+}
+
+// ============================================================
+// SCENES
+// ============================================================
+model Scene {
+  id             String   @id @default(uuid())
+  videoJobId     String   @map("video_job_id")
+  sceneIndex     Int      @map("scene_index")
+  startSecond    Float    @map("start_second")
+  endSecond      Float    @map("end_second")
+  visualDirection String  @map("visual_direction")
+  voiceOver      String   @map("voice_over")
+  textOverlay    String?  @map("text_overlay")
+  assetQuery     String   @map("asset_query")
+  assetId        String?  @map("asset_id")
+  voiceAssetPath String?  @map("voice_asset_path")
+  sceneType      String?  @map("scene_type") // broll | stat | list | textcard (null = legacy broll)
+  shotsJson      Json?    @map("shots_json") // per-shot plan + resolved asset info
+    // Canonical storyboard snapshot consumed by approval UI and Remotion.
+    // This is intentionally separate from resolved asset metadata in shotsJson.
+    storyboardJson Json?    @map("storyboard_json")
+    approvalStatus String   @default("DRAFT") @map("approval_status") // DRAFT | NEEDS_REVISION | APPROVED | LOCKED
+    approvedAt     DateTime? @map("approved_at")
+  status         String  @default("PENDING") // PENDING | READY | FAILED | REPAIRED
+  // Fase 3 (optimasi): hash teks beat (index + voiceOver) terakhir yang
+  // direkonciliasi dengan storyboard. Null = job legacy. Bila hash ini
+  // != hash voiceOver sekarang, storyboard scene basi (harus dibangun ulang).
+  scriptBeatHash String? @map("script_beat_hash")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  videoJob      VideoJob               @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+  asset         Asset?                 @relation(fields: [assetId], references: [id])
+  repairAttempts SceneRepairAttempt[]
+  storyboardVersions StoryboardVersion[]
+  storyboardEvents StoryboardEvent[]
+  storyboardComments StoryboardComment[]
+
+  @@map("scenes")
+  @@index([videoJobId])
+}
+
+model StoryboardVersion {
+  id                  String   @id @default(uuid())
+  videoJobId          String   @map("video_job_id")
+  sceneId             String   @map("scene_id")
+  version             Int
+  intentJson           Json     @map("intent_json")
+  storyboardJson       Json     @map("storyboard_json")
+  intentHash           String   @map("intent_hash")
+  storyboardHash       String   @map("storyboard_hash")
+  tokenManifestHash    String?  @map("token_manifest_hash")
+  alignmentSource      String?  @map("alignment_source")
+  resolverVersion      String?  @map("resolver_version")
+  resolverFixesJson    Json?    @map("resolver_fixes_json")
+  resolverTraceJson    Json?    @map("resolver_trace_json")
+  gateStatus           String   @default("NEEDS_REVISION") @map("gate_status")
+  gateReason           String?  @map("gate_reason")
+  reviewStatus         String   @default("UNREVIEWED") @map("review_status")
+  voiceAssetHash       String?  @map("voice_asset_hash")
+  // Fase 3 (optimasi): hash teks beat yang menghasilkan versi ini + pola scene
+  // yang dipilih (untuk gate SEMANTIC_STALE). Null = versi legacy.
+  scriptBeatHash       String?  @map("script_beat_hash")
+  pattern              String?
+  createdAt            DateTime @default(now()) @map("created_at")
+  videoJob             VideoJob @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+  scene               Scene    @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  events              StoryboardEvent[]
+  @@unique([sceneId, version])
+  @@index([videoJobId])
+  @@map("storyboard_versions")
+}
+
+model StoryboardEvent {
+  id                String   @id @default(uuid())
+  videoJobId        String   @map("video_job_id")
+  sceneId           String?  @map("scene_id")
+  storyboardVersionId String? @map("storyboard_version_id")
+  actorId           String?  @map("actor_id")
+  requestId         String   @map("request_id")
+  baseVersion       Int?     @map("base_version")
+  action            String
+  fieldChanges      Json?    @map("field_changes")
+  oldIntentHash     String?  @map("old_intent_hash")
+  newIntentHash     String?  @map("new_intent_hash")
+  oldStoryboardHash String?  @map("old_storyboard_hash")
+  newStoryboardHash String?  @map("new_storyboard_hash")
+  result            String
+  reason            String?
+  createdAt         DateTime @default(now()) @map("created_at")
+  videoJob          VideoJob @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+  scene             Scene?   @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  version           StoryboardVersion? @relation(fields: [storyboardVersionId], references: [id])
+  @@unique([videoJobId, requestId])
+  @@index([sceneId, createdAt])
+  @@map("storyboard_events")
+}
+
+model VideoLockSnapshot {
+  id                  String   @id @default(uuid())
+  videoJobId          String   @map("video_job_id")
+  snapshotHash        String   @map("snapshot_hash")
+  storyboardHash      String   @map("storyboard_hash")
+  voiceAssetHash      String?  @map("voice_asset_hash")
+  assetManifestHash   String?  @map("asset_manifest_hash")
+  fontManifestHash    String?  @map("font_manifest_hash")
+  styleBibleId        String?  @map("style_bible_id")
+  fps                 Int
+  snapshotJson        Json     @map("snapshot_json")
+  createdAt           DateTime @default(now()) @map("created_at")
+  videoJob            VideoJob @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+  @@index([videoJobId])
+  @@map("video_lock_snapshots")
+}
+
+model StoryboardComment {
+  id          String   @id @default(uuid())
+  videoJobId  String   @map("video_job_id")
+  sceneId     String?  @map("scene_id")
+  actorId     String?  @map("actor_id")
+  body        String
+  createdAt   DateTime @default(now()) @map("created_at")
+  videoJob    VideoJob @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+  scene       Scene?   @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  @@index([videoJobId, createdAt])
+  @@map("storyboard_comments")
+}
+
+model SceneRepairAttempt {
+  id            String   @id @default(uuid())
+  sceneId       String   @map("scene_id")
+  attemptNumber Int      @map("attempt_number")
+  reason        String
+  previousJson  Json     @map("previous_json")
+  newJson       Json?    @map("new_json")
+  success       Boolean  @default(false)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  scene Scene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@map("scene_repair_attempts")
+  @@index([sceneId])
+}
+
+// ============================================================
+// ASSETS
+// ============================================================
+model Asset {
+  id         String   @id @default(uuid())
+  provider   String // pexels | pixabay
+  sourceUrl  String   @map("source_url")
+  localPath  String?  @map("local_path")
+  type       String // video | image
+  query      String
+  width      Int?
+  height     Int?
+  durationMs Int?     @map("duration_ms")
+  qaScore    Float?   @map("qa_score")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  scenes Scene[]
+
+  @@map("assets")
+}
+
+// ============================================================
+// REVIEWS (automated quality intelligence)
+// ============================================================
+enum ReviewDecision {
+  APPROVED
+  NEEDS_REPAIR
+}
+
+model Review {
+  id              String         @id @default(uuid())
+  videoJobId      String         @map("video_job_id")
+  hookStrength    Float          @map("hook_strength")
+  pacing          Float
+  visualSync      Float          @map("visual_sync")
+  factualAccuracy Float          @map("factual_accuracy")
+  overallScore    Float          @map("overall_score")
+  decision        ReviewDecision
+  sceneReviews    Json           @map("scene_reviews") // [{scene_id, pacing, issue, action}]
+  createdAt       DateTime       @default(now()) @map("created_at")
+
+  videoJob VideoJob @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+  @@index([videoJobId])
+}
+
+// ============================================================
+// HUMAN REVIEW
+// ============================================================
+model HumanReview {
+  id          String   @id @default(uuid())
+  videoJobId  String   @map("video_job_id")
+  reviewerId  String?  @map("reviewer_id")
+  approved    Boolean?
+  notes       String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  resolvedAt  DateTime? @map("resolved_at")
+
+  videoJob VideoJob @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+
+  @@map("human_reviews")
+  @@index([videoJobId])
+}
+
+// controls what % of auto-approved videos get sampled for human QA
+model HumanReviewSampling {
+  id           String   @id @default(uuid())
+  workflowName String   @map("workflow_name")
+  samplingRate Float    @map("sampling_rate") // 0.0 - 1.0
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("human_review_sampling")
+}
+
+// ============================================================
+// COST + BUDGET
+// ============================================================
+enum CostEventType {
+  LLM_GENERATION
+  QA_REVIEW
+  ASSET_SEARCH
+  ASSET_QA
+  CONTINUITY_CHECK
+  VOICE_GENERATION
+  RENDER
+  STORAGE
+  BANDWIDTH
+  FALLBACK_COST
+}
+
+model CostEvent {
+  id            String        @id @default(uuid())
+  videoJobId    String?       @map("video_job_id")
+  userId        String?       @map("user_id")
+  type          CostEventType
+  provider      String?
+  model         String?
+  budgetPool    String        @map("budget_pool") // economy | premium
+  unitsUsed     Float         @map("units_used") // tokens, seconds, requests, MB...
+  costUsd       Float         @map("cost_usd")
+  metadata      Json?
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  videoJob VideoJob? @relation(fields: [videoJobId], references: [id])
+  user     User?     @relation(fields: [userId], references: [id])
+
+  @@map("cost_events")
+  @@index([videoJobId])
+  @@index([type])
+}
+
+model BudgetUsageDaily {
+  id          String   @id @default(uuid())
+  userId      String?  @map("user_id")
+  date        DateTime @db.Date
+  budgetPool  String   @map("budget_pool") // economy | premium
+  limitUsd    Float    @map("limit_usd")
+  spentUsd    Float    @default(0) @map("spent_usd")
+  status      String   @default("OK") // OK | WAITING_BUDGET | EXHAUSTED
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("budget_usage_daily")
+  @@unique([userId, date, budgetPool])
+}
+
+// ============================================================
+// AI MODELS + PRICING
+// ============================================================
+model AiModel {
+  id           String   @id @default(uuid())
+  provider     String   // gemini | claude | openai | deepseek
+  modelName    String   @map("model_name") // e.g. gemini-3.8-flash
+  tier         String   // economy | premium
+  capabilities Json     // ["text","json","reasoning",...]
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  pricingHistory ModelPricingHistory[]
+
+  @@map("ai_models")
+  @@unique([provider, modelName])
+}
+
+model ModelPricingHistory {
+  id                String   @id @default(uuid())
+  aiModelId         String   @map("ai_model_id")
+  inputPricePerMTok Float    @map("input_price_per_mtok")
+  outputPricePerMTok Float   @map("output_price_per_mtok")
+  effectiveFrom     DateTime @default(now()) @map("effective_from")
+  effectiveTo       DateTime? @map("effective_to")
+
+  aiModel AiModel @relation(fields: [aiModelId], references: [id], onDelete: Cascade)
+
+  @@map("model_pricing_history")
+  @@index([aiModelId])
+}
+
+// ============================================================
+// WORKFLOW / PROMPT VERSIONING
+// ============================================================
+model WorkflowVersion {
+  id          String   @id @default(uuid())
+  name        String
+  version     String
+  definition  Json
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("workflow_versions")
+  @@unique([name, version])
+}
+
+model PromptVersion {
+  id          String   @id @default(uuid())
+  agentName   String   @map("agent_name")
+  version     String
+  template    String
+  schemaVersion String @map("schema_version")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("prompt_versions")
+  @@unique([agentName, version])
+}
+
+// ============================================================
+// TASK EXECUTION PLAN (produced by Decision Engine / Workflow Engine)
+// ============================================================
+model TaskExecutionPlan {
+  id          String   @id @default(uuid())
+  videoJobId  String   @map("video_job_id")
+  planJson    Json     @map("plan_json") // ordered list of {agent, model, budgetPool, dependsOn}
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  videoJob VideoJob @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+
+  @@map("task_execution_plan")
+  @@index([videoJobId])
+}
+
+// ============================================================
+// STUDIO: ANTREAN BATCH (lapisan Studio, additive)
+// Scheduler di proses API hanya membuat job lewat jalur existing
+// (createVideoJob); tidak pernah memanggil LLM sendiri.
+// ============================================================
+model BatchQueue {
+  id        String   @id @default(uuid())
+  name      String?
+  status    String   @default("RUNNING") // RUNNING | PAUSED | STOPPED_BUDGET | DONE | CANCELLED
+  note      String?
+  // Tahap E: preset gaya untuk seluruh item batch (key + snapshot).
+  stylePresetKey  String? @map("style_preset_key")
+  stylePresetJson Json?   @map("style_preset_json")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  items BatchQueueItem[]
+
+  @@map("batch_queues")
+  @@index([status])
+}
+
+// ============================================================
+// STUDIO: PRESET GAYA (lapisan Studio, additive)
+// Konfigurasi render/timeline/voice — TIDAK menyentuh prompt agent inti.
+// ============================================================
+model StylePreset {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  name        String
+  description String?
+  configJson  Json     @map("config_json")
+  isBuiltIn   Boolean  @default(false) @map("is_builtin")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("style_presets")
+}
+
+// ============================================================
+// STUDIO: LOG PER JOB (lapisan Studio, additive)
+// Log aktivitas studio per job; pesan disaring dari kunci/token.
+// Ikut terhapus saat job dihapus (cascade).
+// ============================================================
+model JobLog {
+  id         String   @id @default(uuid())
+  videoJobId String?  @map("video_job_id")
+  source     String // api | batch | ideas | system
+  level      String   @default("info") // info | warn | error
+  message    String
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  videoJob VideoJob? @relation(fields: [videoJobId], references: [id], onDelete: Cascade)
+
+  @@map("job_logs")
+  @@index([videoJobId])
+  @@index([createdAt])
+}
+
+// ============================================================
+// STUDIO: RATING KUALITAS (lapisan Studio, additive)
+// Penilaian manusia 1-5 per video selesai; snapshot versi diambil SEKALI
+// saat rating pertama disimpan. Relasi ke job SetNull: rating BERTAHAN
+// untuk statistik jangka panjang walau videonya dihapus.
+// Catatan: CHECK (rating BETWEEN 1 AND 5) ada di migration SQL (Prisma
+// tidak memodelkan CHECK; tetap ditegakkan DB).
+// ============================================================
+model VideoRating {
+  id          String   @id @default(uuid())
+  videoJobId  String?  @unique @map("video_job_id")
+  rating      Int
+  note        String? // maks 500 karakter (divalidasi di server)
+  // Snapshot versi saat rating pertama disimpan (tidak ditimpa upsert berikutnya).
+  workflowVersion String? @map("workflow_version")
+  promptVersion   String? @map("prompt_version")
+  schemaVersion   String? @map("schema_version")
+  presetKey       String? @map("preset_key")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  videoJob VideoJob? @relation(fields: [videoJobId], references: [id], onDelete: SetNull)
+
+  @@map("video_ratings")
+}
+
+model BatchQueueItem {
+  id           String   @id @default(uuid())
+  batchQueueId String   @map("batch_queue_id")
+  orderIndex   Int      @map("order_index")
+  topic        String
+  status       String   @default("PENDING") // PENDING | RUNNING | DONE | FAILED | CANCELLED
+  videoJobId   String?  @map("video_job_id")
+  errorMessage String?  @map("error_message")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  batchQueue BatchQueue @relation(fields: [batchQueueId], references: [id], onDelete: Cascade)
+  videoJob   VideoJob?  @relation(fields: [videoJobId], references: [id], onDelete: SetNull)
+
+  @@map("batch_items")
+  @@index([batchQueueId])
+  @@index([videoJobId])
+}
+
+// ============================================================
+// STUDIO: PEMBUAT IDE TOPIK (lapisan Studio, additive)
+// Satu panggilan LLM murah per permintaan; dieksekusi OLEH AGENT-WORKER
+// (API hanya membuat baris + enqueue, tidak pernah memanggil LLM).
+// ============================================================
+model StudioIdeaRequest {
+  id             String   @id @default(uuid())
+  niche          String
+  audience       String?
+  requestedCount Int      @default(20) @map("requested_count")
+  status         String   @default("PENDING") // PENDING | RUNNING | DONE | FAILED
+  ideasJson      Json?    @map("ideas_json") // { topics: string[], promptVersion, model }
+  modelUsed      String?  @map("model_used")
+  errorMessage   String?  @map("error_message")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("idea_requests")
+  @@index([status])
+}

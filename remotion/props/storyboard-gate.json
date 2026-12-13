@@ -1,0 +1,34 @@
+{
+  "videoJobId": "storyboard-gate",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSeconds": 3,
+  "clips": [],
+  "scenes": [
+    {
+      "sceneIndex": 0,
+      "sceneType": "motion",
+      "startSecond": 0,
+      "endSecond": 3,
+      "voiceOver": "Kirim video referensi",
+      "voiceOverPath": "",
+      "textOverlay": "",
+      "wordTimings": [],
+      "motion": { "template": "kinetic_text", "props": { "text": "Storyboard gate" }, "theme": "light" },
+      "storyboard": {
+        "version": "1.0",
+        "canvas": { "width": 1080, "height": 1920 },
+        "layout": "explainer-cards",
+        "background": "#EFEDE8",
+        "elements": [
+          { "id": "title", "type": "heading", "resolved": { "x": 66, "y": 250, "width": 948, "height": 160, "fontSize": 88 }, "text": "Kirim video referensi", "color": "#111111" },
+          { "id": "caption", "type": "caption", "resolved": { "x": 66, "y": 1340, "width": 948, "height": 100, "fontSize": 44 }, "text": "Kirim video referensi", "color": "#111111" },
+          { "id": "card", "type": "card", "resolved": { "x": 180, "y": 620, "width": 720, "height": 260 }, "title": "Bongkar Video Bot", "mono": ["1080 × 1920"], "variant": "default" },
+          { "id": "stamp", "type": "sticker", "resolved": { "x": 300, "y": 1000, "width": 480, "height": 160, "fontSize": 44, "rotation": -6 }, "text": "READY", "subtext": "storyboard", "variant": "stamp", "color": "#FFD84A" }
+        ]
+      },
+      "shots": []
+    }
+  ]
+}

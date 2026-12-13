@@ -1,0 +1,42 @@
+node_modules/
+dist/
+dist-test/
+.env
+.env.local
+storage/uploads/*
+storage/renders/*
+storage/tmp/*
+storage/skit/
+storage/skit-cli/
+!storage/uploads/.gitkeep
+!storage/renders/.gitkeep
+!storage/tmp/.gitkeep
+remotion/node_modules/
+remotion/out/
+*.log
+.DS_Store
+
+# Artefak media uji di root (hasil render percobaan, contact sheet) —
+# besar dan bukan source; tidak ikut di-commit, file fisik tidak dihapus.
+/*.mp4
+/contact-*.jpg
+/contoh-*.png
+/vikey-id-test.mp4
+/vikey-backup-*/
+/voice-compare/
+# Dump backup DB (Tahap F) — folder ini bisa dipindah lewat
+# STUDIO_BACKUP_HOST_DIR; isinya data, bukan source.
+/storage-backups/
+
+# Musik latar: berkas audio tidak masuk git (library.json + README ikut)
+assets/audio/music/*.mp3
+assets/audio/music/*.wav
+assets/audio/music/*.m4a
+assets/audio/music/*.ogg
+assets/audio/music/*.flac
+assets/audio/music/proof/
+
+
+# Skit Studio: suara/SFX dan props hasil scripts/skit-voice.ts (dibuat ulang, bukan source)
+remotion/public/skit/
+remotion/props/skit-*.json

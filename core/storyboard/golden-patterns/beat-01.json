@@ -1,0 +1,317 @@
+{
+  "version": "2.0",
+  "sceneId": "golden-beat-01",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 1,
+    "startTokenId": "vo1:t0",
+    "endTokenId": "vo1:t5",
+    "vo": "Di Telegram, kenalin Bongkar Video Bot!"
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "opacity": 1,
+      "enter": {
+        "preset": "wordStagger",
+        "at": {
+          "tokenId": "vo1:t0",
+          "offsetMs": 0
+        },
+        "durationMs": 620
+      },
+      "actions": [
+        {
+          "preset": "underlineDraw",
+          "at": {
+            "tokenId": "vo1:t2",
+            "offsetMs": 0
+          },
+          "durationMs": 1350
+        }
+      ],
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "heading",
+      "text": "Bongkar Video Bot",
+      "accent": [
+        "Video Bot"
+      ],
+      "fontSize": 110,
+      "color": "ink",
+      "maxLines": 3,
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 225,
+        "rotation": 0,
+        "fontSize": 110,
+        "fontSizeAuthored": 110,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 225
+      }
+    },
+    {
+      "id": "chat",
+      "role": "content",
+      "zIndex": 20,
+      "opacity": 1,
+      "enter": {
+        "preset": "maskReveal",
+        "at": {
+          "tokenId": "vo1:t0",
+          "offsetMs": 100
+        },
+        "durationMs": 1050
+      },
+      "actions": [],
+      "layout": {
+        "align": "center",
+        "below": "title"
+      },
+      "layoutDetached": false,
+      "type": "chatWindow",
+      "title": "Bongkar Video Bot",
+      "subtitle": "bot",
+      "avatarLetter": "B",
+      "composerPlaceholder": "Pesan",
+      "resolved": {
+        "x": 66,
+        "y": 525,
+        "width": 948,
+        "height": 780,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "msg-1",
+      "role": "content",
+      "parentId": "chat",
+      "zIndex": 30,
+      "opacity": 1,
+      "enter": {
+        "preset": "slideFromRight",
+        "at": {
+          "tokenId": "vo1:t1",
+          "offsetMs": 0
+        },
+        "durationMs": 350
+      },
+      "actions": [],
+      "layout": {
+        "zone": "upper",
+        "align": "right",
+        "widthPct": 60
+      },
+      "layoutDetached": false,
+      "type": "chatBubble",
+      "side": "out",
+      "kind": "text",
+      "text": "/start",
+      "time": "12.01",
+      "ticks": true,
+      "color": "chatOut",
+      "resolved": {
+        "x": 411,
+        "y": 661,
+        "width": 569,
+        "height": 134,
+        "rotation": 0,
+        "lineCount": 3,
+        "textWidth": 569,
+        "textHeight": 134
+      }
+    },
+    {
+      "id": "msg-2",
+      "role": "content",
+      "parentId": "chat",
+      "zIndex": 31,
+      "opacity": 1,
+      "enter": {
+        "preset": "popIn",
+        "at": {
+          "tokenId": "vo1:t2",
+          "offsetMs": 0
+        },
+        "durationMs": 350
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "below": "msg-1",
+        "widthPct": 75
+      },
+      "layoutDetached": false,
+      "type": "chatBubble",
+      "side": "in",
+      "kind": "text",
+      "text": "Halo! Kirim video referensi, nanti aku bongkar jadi prompt per segmen.",
+      "ticks": false,
+      "color": "paper",
+      "resolved": {
+        "x": 90,
+        "y": 855,
+        "width": 711,
+        "height": 181,
+        "rotation": 0,
+        "lineCount": 3,
+        "textWidth": 711,
+        "textHeight": 181
+      }
+    },
+    {
+      "id": "btn",
+      "role": "content",
+      "parentId": "chat",
+      "zIndex": 40,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t4",
+          "offsetMs": 0
+        },
+        "durationMs": 250
+      },
+      "actions": [
+        {
+          "preset": "pulse",
+          "at": {
+            "tokenId": "vo1:t4",
+            "offsetMs": 0
+          },
+          "durationMs": 600
+        },
+        {
+          "preset": "lightSweep",
+          "at": {
+            "tokenId": "vo1:t4",
+            "offsetMs": 0
+          },
+          "durationMs": 1500
+        }
+      ],
+      "layout": {
+        "zone": "lower",
+        "align": "center",
+        "widthPct": 55
+      },
+      "layoutDetached": false,
+      "type": "button",
+      "label": "MULAI",
+      "variant": "primary",
+      "color": "chat",
+      "resolved": {
+        "x": 280,
+        "y": 1065,
+        "width": 521,
+        "height": 96,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "caption",
+      "role": "content",
+      "zIndex": 45,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t0",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [
+        {
+          "preset": "wordPop",
+          "at": {
+            "tokenId": "vo1:t0",
+            "offsetMs": 0
+          },
+          "durationMs": 160
+        }
+      ],
+      "layout": {
+        "align": "center",
+        "below": "chat"
+      },
+      "layoutDetached": false,
+      "type": "caption",
+      "startTokenId": "vo1:t0",
+      "endTokenId": "vo1:t5",
+      "accent": [],
+      "fontSize": 44,
+      "resolved": {
+        "x": 66,
+        "y": 1385,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 44,
+        "fontSizeAuthored": 44,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t0",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "tag",
+      "text": "BOT TELEGRAM",
+      "fontSize": 30,
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44,
+        "rotation": 0,
+        "fontSize": 30,
+        "fontSizeAuthored": 30,
+        "lineCount": 1,
+        "textWidth": 260,
+        "textHeight": 44
+      }
+    }
+  ]
+}

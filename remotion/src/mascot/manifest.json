@@ -1,0 +1,5 @@
+{
+  "$comment": "Aset maskot buatan pemilik (prioritas 1, §4.4). Isi nama pose -> nama file PNG transparan di remotion/public/mascot/. Pose yang tidak diisi memakai DefaultMascot (SVG buatan kode, karakter 2D orisinal). Contoh: { \"poses\": { \"wave\": \"my-wave.png\" } }.",
+  "poses": {},
+  "expressions": {}
+}

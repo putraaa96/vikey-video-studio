@@ -1,0 +1,139 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vikey
+      POSTGRES_PASSWORD: vikey
+      POSTGRES_DB: vikey
+    ports:
+      # Loopback-only: DB tidak boleh ter-expose ke jaringan dengan
+      # kredensial default (konsisten dengan port API di bawah).
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - vikey_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vikey"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Satu image aplikasi (vikey-app:local) dipakai api + dua worker; dibangun oleh `npm run deploy`
+  # di atas image dasar vikey-base:1. `init` + tini meneruskan sinyal; stop_grace_period batas shutdown.
+  api:
+    image: vikey-app:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_ID: ${BUILD_ID:-dev}
+    init: true
+    stop_grace_period: 15s
+    command: sh -c "npx prisma migrate deploy && exec node dist/apps/api/src/server.js"
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file: .env.local
+    environment:
+      DATABASE_URL: postgresql://vikey:vikey@postgres:5432/vikey
+      REDIS_URL: redis://redis:6379
+      # Container must bind 0.0.0.0 for the port mapping; the host side is
+      # published on 127.0.0.1 only (see ports below).
+      API_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - vikey_storage:/app/storage
+      # Backup DB dipetakan ke folder HOST (bukan bagian dari volume
+      # vikey_storage) supaya backup tidak ikut hilang kalau volume rusak.
+      # Set STUDIO_BACKUP_HOST_DIR di .env (bukan .env.local) untuk memindah
+      # lokasinya ke disk lain; default: ./storage-backups di samping file ini.
+      - ${STUDIO_BACKUP_HOST_DIR:-./storage-backups}:/app/storage/backups
+
+  agent-worker:
+    image: vikey-app:local
+    pull_policy: never
+    init: true
+    stop_grace_period: 20s
+    command: ["node", "dist/workers/agent-worker.js"]
+    restart: unless-stopped
+    mem_limit: 3g
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file: .env.local
+    environment:
+      DATABASE_URL: postgresql://vikey:vikey@postgres:5432/vikey
+      REDIS_URL: redis://redis:6379
+      # Pipeline merender inline di agent-worker: 3 tab Chromium paralel.
+      REMOTION_CONCURRENCY: "2"
+      # 2 klip paralel: uji beban 12 beat = 118 dtk / 2,2 GB vs 3 paralel = 113 dtk / 3,0 GB (batas 3-4 GB) → 2 lebih aman.
+      REMOTION_SCENE_PARALLEL: "2"
+      # Fase 2: alignment kata dari audio (faster-whisper); fallback heuristic otomatis bila gagal
+      WORD_ALIGNER: whisper
+      # Local deterministic TTS keeps development/smoke jobs independent of
+      # paid-provider quota. Production may override this deployment setting.
+      # Suara: Edge TTS (id-ID-GadisNeural; gratis, tidak resmi) -> otomatis Piper bila gagal.
+      VOICE_PROVIDER: edge
+      EDGE_TTS_VOICE: id-ID-GadisNeural
+      # Gaya caption: bar (default) | pages (halaman 2-5 kata); audio: SFX 0 mematikan efek.
+      CAPTION_STYLE: ${CAPTION_STYLE:-bar}
+      AUDIO_SFX: ${AUDIO_SFX:-1}
+    volumes:
+      - vikey_storage:/app/storage
+      # Perpustakaan musik (library.json + berkas audio) — ganti tanpa rebuild image.
+      - ./assets/audio/music:/app/assets/audio/music:ro
+
+  render-worker:
+    image: vikey-app:local
+    pull_policy: never
+    init: true
+    stop_grace_period: 20s
+    command: ["node", "dist/workers/render-worker.js"]
+    restart: unless-stopped
+    mem_limit: 4g
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file: .env.local
+    environment:
+      DATABASE_URL: postgresql://vikey:vikey@postgres:5432/vikey
+      REDIS_URL: redis://redis:6379
+      REMOTION_CONCURRENCY: "2"
+      # 2 klip paralel: uji beban 12 beat = 118 dtk / 2,2 GB vs 3 paralel = 113 dtk / 3,0 GB (batas 3-4 GB) → 2 lebih aman.
+      REMOTION_SCENE_PARALLEL: "2"
+      # Fase 2: alignment kata dari audio (faster-whisper); fallback heuristic otomatis bila gagal
+      WORD_ALIGNER: whisper
+      # Revisi memakai ulang VO; provider sama dengan agent-worker bila perlu sintesis.
+      # Suara: Edge TTS (id-ID-GadisNeural; gratis, tidak resmi) -> otomatis Piper bila gagal.
+      VOICE_PROVIDER: edge
+      EDGE_TTS_VOICE: id-ID-GadisNeural
+      # Gaya caption: bar (default) | pages (halaman 2-5 kata); audio: SFX 0 mematikan efek.
+      CAPTION_STYLE: ${CAPTION_STYLE:-bar}
+      AUDIO_SFX: ${AUDIO_SFX:-1}
+    volumes:
+      - vikey_storage:/app/storage
+      # Perpustakaan musik (library.json + berkas audio) — ganti tanpa rebuild image.
+      - ./assets/audio/music:/app/assets/audio/music:ro
+
+volumes:
+  vikey_pg_data:
+  vikey_storage:

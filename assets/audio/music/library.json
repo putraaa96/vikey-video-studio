@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "pbx-bgvibe-617066",
+      "title": "Background Music Vibe (NastelBom)",
+      "file": "nastelbom-background-music-vibe-617066.mp3",
+      "mood": [
+        "calm",
+        "focus"
+      ],
+      "durationS": 109.19,
+      "loudnessLufs": -12.4,
+      "sha256": "4cfc10ed8e791ef1db36ff8c7ab78cc15f3cd54e8745bffbe73d6b7a9c977558",
+      "license": {
+        "source": "Pixabay",
+        "url": "https://pixabay.com/music/instrumental-background-music-vibe-617066/",
+        "type": "Pixabay Content License",
+        "attributionRequired": false,
+        "proofFile": "proof/617066.txt",
+        "checkedAt": "2026-10-12"
+      }
+    },
+    {
+      "id": "pbx-corporate-617076",
+      "title": "Corporate Music (NastelBom)",
+      "file": "nastelbom-corporate-corporate-music-617076.mp3",
+      "mood": [
+        "upbeat",
+        "focus"
+      ],
+      "durationS": 132.49,
+      "loudnessLufs": -12.6,
+      "sha256": "08f81ef68c505cc6e22c3659cf654e28ccf5c3352845ad78709af8d0cc2fadc8",
+      "license": {
+        "source": "Pixabay",
+        "url": "https://pixabay.com/music/corporate-corporate-corporate-music-617076/",
+        "type": "Pixabay Content License",
+        "attributionRequired": false,
+        "proofFile": "proof/617076.txt",
+        "checkedAt": "2026-10-12"
+      }
+    },
+    {
+      "id": "pbx-instrumental-576956",
+      "title": "Instrumental (Monume)",
+      "file": "monume-instrumental-576956.mp3",
+      "mood": [
+        "focus"
+      ],
+      "durationS": 153.23,
+      "loudnessLufs": -11.1,
+      "sha256": "7029007b79e37409b902381e1febc0af26356f2346c06700307d0a69c957a781",
+      "license": {
+        "source": "Pixabay",
+        "url": "https://pixabay.com/music/instrumental-instrumental-576956/",
+        "type": "Pixabay Content License",
+        "attributionRequired": false,
+        "proofFile": "proof/576956.txt",
+        "checkedAt": "2026-10-12"
+      }
+    },
+    {
+      "id": "pbx-lofi-614427",
+      "title": "Lofi Background Music (DailyVibe)",
+      "file": "dailyvibe-lofi-background-music-614427.mp3",
+      "mood": [
+        "calm",
+        "warm"
+      ],
+      "durationS": 178.78,
+      "loudnessLufs": -12.4,
+      "sha256": "f96746629f1425c03f9690ec15505fcb8408981f16186b0c330433edb5d38ba4",
+      "license": {
+        "source": "Pixabay",
+        "url": "https://pixabay.com/music/beats-lofi-background-music-614427/",
+        "type": "Pixabay Content License",
+        "attributionRequired": false,
+        "proofFile": "proof/614427.txt",
+        "checkedAt": "2026-10-12"
+      }
+    },
+    {
+      "id": "pbx-podcast-617077",
+      "title": "Podcast Music (NastelBom)",
+      "file": "nastelbom-podcast-podcast-music-617077.mp3",
+      "mood": [
+        "calm",
+        "focus"
+      ],
+      "durationS": 132.49,
+      "loudnessLufs": -11.1,
+      "sha256": "3889561efd3896897f83f24413592da12f3e1c73722d1f8d8d02bfbe431f6d24",
+      "license": {
+        "source": "Pixabay",
+        "url": "https://pixabay.com/music/corporate-podcast-podcast-music-617077/",
+        "type": "Pixabay Content License",
+        "attributionRequired": false,
+        "proofFile": "proof/617077.txt",
+        "checkedAt": "2026-10-12"
+      }
+    }
+  ]
+}

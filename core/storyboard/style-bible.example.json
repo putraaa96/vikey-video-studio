@@ -1,0 +1,42 @@
+{
+  "id": "explainer-cards",
+  "version": "1.2",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "safe": { "top": 250, "bottom": 380, "left": 66, "right": 66 },
+  "verification": { "safeArea": "unverified" },
+  "zones": {
+    "upper": { "y": 250, "height": 360 },
+    "middle": { "y": 610, "height": 650 },
+    "lower": { "y": 1260, "height": 280 },
+    "full": { "y": 250, "height": 1290 }
+  },
+  "colors": {
+    "bg": "#EFEDE8",
+    "bgDot": "#CFCBC3",
+    "ink": "#111111",
+    "accent": "#FF4A1C",
+    "accentSoft": "#FF6A4A",
+    "chat": "#2AABEE",
+    "chatOut": "#E1F7CB",
+    "paper": "#FFFFFF",
+    "bar": "#E4E1DA",
+    "captionBg": "#1C1C1F",
+    "captionInk": "#FFFFFF",
+    "sticker": "#FFD84A",
+    "muted": "#9A978F",
+    "ok": "#2BB673"
+  },
+  "fonts": {
+    "display": { "family": "Bricolage Grotesque", "weight": 800, "file": "BricolageGrotesque-800.woff2", "sha256": "3E1B5F0A56EE995B7C1445BC54E6EC98C5DFFB585EF5C4BAF86731CF68E27C61" },
+    "mono": { "family": "JetBrains Mono", "weight": 500, "file": "JetBrainsMono-500.woff2", "sha256": "CB182FEEED4D798FF6961D3C79F7026279448FCA0676438AAECB21F3FC39553" }
+  },
+  "type": { "heading": 110, "caption": 44, "cardTitle": 44, "cardBody": 38, "mono": 34, "tag": 30, "disclaimer": 32 },
+  "motion": {
+    "cardEnter": { "preset": "tiltSettle", "durationMs": 450, "params": { "fromY": 40, "tiltDeg": 3 } },
+    "background": { "driftPct": 2 },
+    "stickerPerBeat": 1
+  },
+  "rules": { "maxStickersPerBeat": 1, "maxElementsPerBeat": 14, "minContentFontPx": 32 },
+  "spacing": { "belowPx": 60, "rightOfPx": 36, "captionAfterAnchorPx": 80, "captionAfterAnchorMinPx": 64, "parentPaddingPx": 24, "cardInnerPaddingPx": 28 },
+  "assumed": ["ok", "chatOut"]
+}

@@ -1,0 +1,384 @@
+{
+ "voiceAssetId": "vo1",
+ "synthetic": true,
+ "tokens": [
+  {
+   "tokenId": "vo1:t0",
+   "index": 0,
+   "text": "Di",
+   "startMs": 0,
+   "endMs": 261
+  },
+  {
+   "tokenId": "vo1:t1",
+   "index": 1,
+   "text": "Telegram,",
+   "startMs": 261,
+   "endMs": 978
+  },
+  {
+   "tokenId": "vo1:t2",
+   "index": 2,
+   "text": "kenalin",
+   "startMs": 978,
+   "endMs": 1565
+  },
+  {
+   "tokenId": "vo1:t3",
+   "index": 3,
+   "text": "Bongkar",
+   "startMs": 1565,
+   "endMs": 2152
+  },
+  {
+   "tokenId": "vo1:t4",
+   "index": 4,
+   "text": "Video",
+   "startMs": 2152,
+   "endMs": 2609
+  },
+  {
+   "tokenId": "vo1:t5",
+   "index": 5,
+   "text": "Bot!",
+   "startMs": 2609,
+   "endMs": 3000
+  },
+  {
+   "tokenId": "vo1:t6",
+   "index": 6,
+   "text": "Video",
+   "startMs": 3000,
+   "endMs": 3418
+  },
+  {
+   "tokenId": "vo1:t7",
+   "index": 7,
+   "text": "AI",
+   "startMs": 3418,
+   "endMs": 3657
+  },
+  {
+   "tokenId": "vo1:t8",
+   "index": 8,
+   "text": "kamu",
+   "startMs": 3657,
+   "endMs": 4015
+  },
+  {
+   "tokenId": "vo1:t9",
+   "index": 9,
+   "text": "sering",
+   "startMs": 4015,
+   "endMs": 4493
+  },
+  {
+   "tokenId": "vo1:t10",
+   "index": 10,
+   "text": "meleset?",
+   "startMs": 4493,
+   "endMs": 5090
+  },
+  {
+   "tokenId": "vo1:t11",
+   "index": 11,
+   "text": "Prompt-nya",
+   "startMs": 5090,
+   "endMs": 5806
+  },
+  {
+   "tokenId": "vo1:t12",
+   "index": 12,
+   "text": "cuma",
+   "startMs": 5806,
+   "endMs": 6164
+  },
+  {
+   "tokenId": "vo1:t13",
+   "index": 13,
+   "text": "nebak-nebak.",
+   "startMs": 6164,
+   "endMs": 7000
+  },
+  {
+   "tokenId": "vo1:t14",
+   "index": 14,
+   "text": "Kirim",
+   "startMs": 7000,
+   "endMs": 7368
+  },
+  {
+   "tokenId": "vo1:t15",
+   "index": 15,
+   "text": "video",
+   "startMs": 7368,
+   "endMs": 7736
+  },
+  {
+   "tokenId": "vo1:t16",
+   "index": 16,
+   "text": "referensinya",
+   "startMs": 7736,
+   "endMs": 8473
+  },
+  {
+   "tokenId": "vo1:t17",
+   "index": 17,
+   "text": "ke",
+   "startMs": 8473,
+   "endMs": 8684
+  },
+  {
+   "tokenId": "vo1:t18",
+   "index": 18,
+   "text": "bot,",
+   "startMs": 8684,
+   "endMs": 9000
+  },
+  {
+   "tokenId": "vo1:t19",
+   "index": 19,
+   "text": "dianalisis,",
+   "startMs": 9000,
+   "endMs": 9667
+  },
+  {
+   "tokenId": "vo1:t20",
+   "index": 20,
+   "text": "dibongkar",
+   "startMs": 9667,
+   "endMs": 10231
+  },
+  {
+   "tokenId": "vo1:t21",
+   "index": 21,
+   "text": "jadi",
+   "startMs": 10231,
+   "endMs": 10539
+  },
+  {
+   "tokenId": "vo1:t22",
+   "index": 22,
+   "text": "segmen.",
+   "startMs": 10539,
+   "endMs": 11000
+  },
+  {
+   "tokenId": "vo1:t23",
+   "index": 23,
+   "text": "Pilih",
+   "startMs": 11000,
+   "endMs": 11530
+  },
+  {
+   "tokenId": "vo1:t24",
+   "index": 24,
+   "text": "replikasi",
+   "startMs": 11530,
+   "endMs": 12363
+  },
+  {
+   "tokenId": "vo1:t25",
+   "index": 25,
+   "text": "pakai",
+   "startMs": 12363,
+   "endMs": 12893
+  },
+  {
+   "tokenId": "vo1:t26",
+   "index": 26,
+   "text": "kredit,",
+   "startMs": 12893,
+   "endMs": 13575
+  },
+  {
+   "tokenId": "vo1:t27",
+   "index": 27,
+   "text": "file",
+   "startMs": 13575,
+   "endMs": 14030
+  },
+  {
+   "tokenId": "vo1:t28",
+   "index": 28,
+   "text": "prompt",
+   "startMs": 14030,
+   "endMs": 14636
+  },
+  {
+   "tokenId": "vo1:t29",
+   "index": 29,
+   "text": "siap",
+   "startMs": 14636,
+   "endMs": 15091
+  },
+  {
+   "tokenId": "vo1:t30",
+   "index": 30,
+   "text": "digunakan.",
+   "startMs": 15091,
+   "endMs": 16000
+  },
+  {
+   "tokenId": "vo1:t31",
+   "index": 31,
+   "text": "Tips:",
+   "startMs": 16000,
+   "endMs": 16318
+  },
+  {
+   "tokenId": "vo1:t32",
+   "index": 32,
+   "text": "pindahin",
+   "startMs": 16318,
+   "endMs": 16773
+  },
+  {
+   "tokenId": "vo1:t33",
+   "index": 33,
+   "text": "prompt",
+   "startMs": 16773,
+   "endMs": 17137
+  },
+  {
+   "tokenId": "vo1:t34",
+   "index": 34,
+   "text": "ke",
+   "startMs": 17137,
+   "endMs": 17319
+  },
+  {
+   "tokenId": "vo1:t35",
+   "index": 35,
+   "text": "Google",
+   "startMs": 17319,
+   "endMs": 17683
+  },
+  {
+   "tokenId": "vo1:t36",
+   "index": 36,
+   "text": "Flow,",
+   "startMs": 17683,
+   "endMs": 18000
+  },
+  {
+   "tokenId": "vo1:t37",
+   "index": 37,
+   "text": "screenshot",
+   "startMs": 18000,
+   "endMs": 18610
+  },
+  {
+   "tokenId": "vo1:t38",
+   "index": 38,
+   "text": "frame",
+   "startMs": 18610,
+   "endMs": 18966
+  },
+  {
+   "tokenId": "vo1:t39",
+   "index": 39,
+   "text": "terakhir",
+   "startMs": 18966,
+   "endMs": 19474
+  },
+  {
+   "tokenId": "vo1:t40",
+   "index": 40,
+   "text": "jadi",
+   "startMs": 19474,
+   "endMs": 19779
+  },
+  {
+   "tokenId": "vo1:t41",
+   "index": 41,
+   "text": "referensi",
+   "startMs": 19779,
+   "endMs": 20338
+  },
+  {
+   "tokenId": "vo1:t42",
+   "index": 42,
+   "text": "berikutnya.",
+   "startMs": 20338,
+   "endMs": 21000
+  },
+  {
+   "tokenId": "vo1:t43",
+   "index": 43,
+   "text": "Hasilnya",
+   "startMs": 21000,
+   "endMs": 21652
+  },
+  {
+   "tokenId": "vo1:t44",
+   "index": 44,
+   "text": "lebih",
+   "startMs": 21652,
+   "endMs": 22109
+  },
+  {
+   "tokenId": "vo1:t45",
+   "index": 45,
+   "text": "dekat",
+   "startMs": 22109,
+   "endMs": 22566
+  },
+  {
+   "tokenId": "vo1:t46",
+   "index": 46,
+   "text": "ke",
+   "startMs": 22566,
+   "endMs": 22827
+  },
+  {
+   "tokenId": "vo1:t47",
+   "index": 47,
+   "text": "pola",
+   "startMs": 22827,
+   "endMs": 23218
+  },
+  {
+   "tokenId": "vo1:t48",
+   "index": 48,
+   "text": "referensi.",
+   "startMs": 23218,
+   "endMs": 24000
+  },
+  {
+   "tokenId": "vo1:t49",
+   "index": 49,
+   "text": "Coba",
+   "startMs": 24000,
+   "endMs": 24723
+  },
+  {
+   "tokenId": "vo1:t50",
+   "index": 50,
+   "text": "sekarang,",
+   "startMs": 24723,
+   "endMs": 26049
+  },
+  {
+   "tokenId": "vo1:t51",
+   "index": 51,
+   "text": "Bongkar",
+   "startMs": 26049,
+   "endMs": 27134
+  },
+  {
+   "tokenId": "vo1:t52",
+   "index": 52,
+   "text": "Video",
+   "startMs": 27134,
+   "endMs": 27978
+  },
+  {
+   "tokenId": "vo1:t53",
+   "index": 53,
+   "text": "Bot!",
+   "startMs": 27978,
+   "endMs": 28700
+  }
+ ]
+}

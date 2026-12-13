@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vikey Studio</title>
+  <script>
+    /* Tema awal sebelum CSS termuat (hindari kedip): localStorage > preferensi OS. */
+    (function () {
+      try {
+        var saved = localStorage.getItem("vikey-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) { /* noop */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#page-main">Langsung ke konten</a>
+
+  <div class="shell">
+    <!-- Sidebar (desktop) / bar atas (layar sempit) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-name">Vikey Studio</span>
+      </div>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#/" data-nav="home"><span class="nav-ico" aria-hidden="true">▣</span> Beranda</a>
+        <a href="#/create" data-nav="create"><span class="nav-ico" aria-hidden="true">＋</span> Buat</a>
+        <a href="#/queue" data-nav="queue"><span class="nav-ico" aria-hidden="true">≡</span> Antrean</a>
+        <a href="#/videos" data-nav="videos"><span class="nav-ico" aria-hidden="true">▶</span> Video</a>
+        <a href="#/ideas" data-nav="ideas"><span class="nav-ico" aria-hidden="true">✦</span> Ide</a>
+        <a href="#/assets" data-nav="assets"><span class="nav-ico" aria-hidden="true">▦</span> Aset</a>
+        <a href="#/styles" data-nav="styles"><span class="nav-ico" aria-hidden="true">◑</span> Gaya</a>
+        <a href="#/system" data-nav="system"><span class="nav-ico" aria-hidden="true">⚙</span> Sistem</a>
+        <a href="#/quality" data-nav="quality"><span class="nav-ico" aria-hidden="true">★</span> Kualitas</a>
+        <a href="#/ops" data-nav="ops"><span class="nav-ico" aria-hidden="true">!</span> Operasional</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div id="budget-mini" class="budget-mini" title="Budget harian (reset 00:00 UTC)">memuat…</div>
+        <button type="button" id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Ganti tema terang/gelap">
+          <span id="theme-toggle-ico" aria-hidden="true">◑</span>
+          <span id="theme-toggle-label">Tema</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Konten -->
+    <div class="content">
+      <div id="provider-banner" class="warn-banner bad" role="alert" hidden></div>
+      <main id="page-main" class="page" tabindex="-1">
+        <div class="page-loading skeleton-block" style="height:120px"></div>
+      </main>
+      <footer class="page-foot">
+        <span class="muted">Vikey Video Studio — dashboard lokal (127.0.0.1)</span>
+        <span id="poll-status" class="muted" aria-live="off"></span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Akar komponen global -->
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="dialog-root"></div>
+
+  <script src="/static/js/util.js"></script>
+  <script src="/static/js/components.js"></script>
+  <script src="/static/js/studio2.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

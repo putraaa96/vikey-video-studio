@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "note": "Manifest lisensi komponen yang ikut menghasilkan video. Ini inventaris untuk audit — BUKAN nasihat hukum. Item bertanda verify=true wajib diperiksa pemilik sebelum penggunaan komersial.",
+  "components": [
+    { "id": "font-bricolage-grotesque", "name": "Bricolage Grotesque 800", "role": "tipografi judul/caption (dibundel)", "license": "SIL OFL 1.1", "commercialUse": "diizinkan", "verify": false, "source": "Google Fonts" },
+    { "id": "font-jetbrains-mono", "name": "JetBrains Mono 500", "role": "tipografi mono (dibundel)", "license": "SIL OFL 1.1", "commercialUse": "diizinkan", "verify": false, "source": "JetBrains / Google Fonts" },
+    { "id": "remotion", "name": "Remotion", "role": "renderer komposisi", "license": "Remotion License (khusus)", "commercialUse": "bergantung ukuran organisasi: gratis untuk individu/organisasi kecil, berbayar di atas ambang", "verify": true, "source": "https://www.remotion.dev/license" },
+    { "id": "ffmpeg", "name": "FFmpeg (paket Debian)", "role": "encoding, mux, loudness", "license": "LGPL/GPL (bergantung konfigurasi build)", "commercialUse": "diizinkan dengan kepatuhan lisensi build", "verify": true, "source": "paket Debian bookworm" },
+    { "id": "chromium", "name": "Chromium (paket Debian)", "role": "browser render Remotion", "license": "BSD-3 + komponen campuran", "commercialUse": "diizinkan", "verify": false, "source": "paket Debian bookworm" },
+    { "id": "faster-whisper", "name": "faster-whisper 1.0.3", "role": "alignment kata (ASR)", "license": "MIT", "commercialUse": "diizinkan", "verify": false, "source": "https://github.com/SYSTRAN/faster-whisper" },
+    { "id": "whisper-model", "name": "Whisper base (bobot, CTranslate2)", "role": "model ASR", "license": "MIT (OpenAI Whisper)", "commercialUse": "diizinkan", "verify": false, "source": "https://github.com/openai/whisper" },
+    { "id": "piper", "name": "Piper TTS", "role": "sintesis suara lokal", "license": "MIT (kode)", "commercialUse": "diizinkan untuk kode", "verify": false, "source": "https://github.com/rhasspy/piper" },
+    { "id": "piper-voice-id", "name": "Piper voice id_ID-news_tts-medium", "role": "model suara Indonesia", "license": "lihat MODEL_CARD (dataset: 'See URL')", "commercialUse": "belum dipastikan", "verify": true, "source": "https://huggingface.co/rhasspy/piper-voices" },
+    { "id": "pexels", "name": "Pexels stock video", "role": "footage b-roll (scene non-storyboard)", "license": "Pexels License", "commercialUse": "diizinkan sesuai syarat Pexels (tanpa atribusi wajib)", "verify": false, "source": "https://www.pexels.com/license/" },
+    { "id": "awesome-ai-motion", "name": "awesome-ai-motion (referensi konsep)", "role": "acuan parameter/easing preset gerak", "license": "MIT (karya asli); sumber konsep bervariasi", "commercialUse": "tidak ada kode yang disalin; hanya konsep dan nilai parameter", "verify": false, "source": "https://github.com/gongnyang/awesome-ai-motion" }
+  ]
+}

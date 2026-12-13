@@ -1,0 +1,261 @@
+{
+  "version": "2.0",
+  "sceneId": "golden-beat-08",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 8,
+    "startTokenId": "vo1:t43",
+    "endTokenId": "vo1:t48",
+    "vo": "Hasilnya lebih dekat ke pola referensi."
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "opacity": 1,
+      "enter": {
+        "preset": "maskReveal",
+        "at": {
+          "tokenId": "vo1:t43",
+          "offsetMs": 0
+        },
+        "durationMs": 1050
+      },
+      "actions": [
+        {
+          "preset": "underlineDraw",
+          "at": {
+            "tokenId": "vo1:t45",
+            "offsetMs": 0
+          },
+          "durationMs": 1350
+        }
+      ],
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "heading",
+      "text": "Hasilnya lebih dekat",
+      "accent": [
+        "dekat"
+      ],
+      "fontSize": 110,
+      "color": "ink",
+      "maxLines": 3,
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 225,
+        "rotation": 0,
+        "fontSize": 110,
+        "fontSizeAuthored": 110,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 225
+      }
+    },
+    {
+      "id": "card-left",
+      "role": "content",
+      "zIndex": 20,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t44",
+          "offsetMs": 0
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "below": "title",
+        "widthPct": 46
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "Referensi",
+      "mono": [],
+      "bars": 5,
+      "resolved": {
+        "x": 66,
+        "y": 555,
+        "width": 436,
+        "height": 420,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "card-right",
+      "role": "content",
+      "zIndex": 21,
+      "opacity": 1,
+      "enter": {
+        "preset": "stagger",
+        "at": {
+          "tokenId": "vo1:t44",
+          "offsetMs": 150
+        },
+        "durationMs": 550
+      },
+      "actions": [],
+      "layout": {
+        "align": "right",
+        "rightOf": "card-left",
+        "widthPct": 44
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "Hasil",
+      "mono": [],
+      "bars": 5,
+      "resolved": {
+        "x": 597,
+        "y": 555,
+        "width": 417,
+        "height": 420,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "stamp",
+      "role": "content",
+      "zIndex": 40,
+      "opacity": 1,
+      "enter": {
+        "preset": "stampHit",
+        "at": {
+          "tokenId": "vo1:t46",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "align": "center",
+        "below": "card-left",
+        "tiltDeg": -5
+      },
+      "layoutDetached": false,
+      "type": "sticker",
+      "variant": "stamp",
+      "text": "lebih dekat ✓",
+      "subtext": "bukan hasil identik",
+      "color": "ok",
+      "rotationDeg": -5,
+      "resolved": {
+        "x": 300,
+        "y": 1035,
+        "width": 480,
+        "height": 190,
+        "rotation": -5,
+        "lineCount": 4,
+        "textWidth": 480,
+        "textHeight": 190
+      }
+    },
+    {
+      "id": "caption",
+      "role": "content",
+      "zIndex": 45,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t43",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [
+        {
+          "preset": "wordPop",
+          "at": {
+            "tokenId": "vo1:t43",
+            "offsetMs": 0
+          },
+          "durationMs": 160
+        }
+      ],
+      "layout": {
+        "align": "center",
+        "below": "stamp"
+      },
+      "layoutDetached": false,
+      "type": "caption",
+      "startTokenId": "vo1:t43",
+      "endTokenId": "vo1:t48",
+      "accent": [],
+      "fontSize": 44,
+      "resolved": {
+        "x": 66,
+        "y": 1335,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 44,
+        "fontSizeAuthored": 44,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t43",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "tag",
+      "text": "BOT TELEGRAM",
+      "fontSize": 30,
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44,
+        "rotation": 0,
+        "fontSize": 30,
+        "fontSizeAuthored": 30,
+        "lineCount": 1,
+        "textWidth": 260,
+        "textHeight": 44
+      }
+    }
+  ]
+}

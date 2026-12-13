@@ -1,0 +1,30 @@
+{
+  "name": "vikey-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remotion rendering project for Vikey Video Studio. Installed and run independently from the root workspace because it pulls in a headless-Chromium runtime that isn't needed by the API/workers (which use the FFmpeg fallback renderer by default). Run `npm install` in this directory, then `npx remotion render src/index.ts VikeyVideo out.mp4 --props=props.json` to render with Remotion instead of the FFmpeg fallback.",
+  "scripts": {
+    "preview": "remotion studio src/index.tsx",
+    "render": "remotion render src/index.tsx VikeyVideo out/final.mp4",
+    "typecheck": "tsc --noEmit",
+    "render:test:light": "remotion render src/index.tsx MotionTest out/motion-test-light.mp4 --props=props/motion-test-light.json --codec=h264",
+    "render:test:dark": "remotion render src/index.tsx MotionTest out/motion-test-dark.mp4 --props=props/motion-test-dark.json --codec=h264"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@remotion/cli": "4.0.189",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.189",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "typescript": "^5.5.4"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

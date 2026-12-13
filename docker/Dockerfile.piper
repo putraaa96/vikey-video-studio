@@ -1,0 +1,26 @@
+# Piper TTS (suara CADANGAN bila Edge TTS gagal) sebagai image tersendiri `vikey-piper:1`.
+#
+# Dibangun SEKALI (atau saat versi diganti); image dasar menyalinnya dengan COPY --from.
+# Dengan begitu deploy harian tidak pernah mengunduh dari internet. Unduhan di sini
+# boleh GAGAL: image tetap jadi (tanpa Piper) + berkas PIPER_UNAVAILABLE, dan build
+# aplikasi tidak terblokir — hanya cadangan suara yang tidak tersedia.
+#
+#   docker build -f docker/Dockerfile.piper -t vikey-piper:1 .
+#
+# NOTE lisensi model suara: repo rhasspy/piper-voices berlabel MIT, tetapi MODEL_CARD
+# suara ini menunjuk dataset dengan lisensi "See URL" yang tidak cocok. Hak pakai
+# komersial BELUM TERKONFIRMASI — hanya untuk pemakaian pribadi/evaluasi.
+FROM debian:bookworm-slim AS dl
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
+ARG PIPER_RELEASE=2023.11.14-2
+ARG PIPER_VOICE_REV=67265bba2397cfb86ff687cfc7ffe3a0e3c3aa55
+ARG PIPER_VOICE_BASE=https://huggingface.co/rhasspy/piper-voices/resolve/${PIPER_VOICE_REV}/id/id_ID/news_tts/medium
+RUN mkdir -p /opt/piper \
+  && ( curl -fsSL --retry 3 --max-time 300 "https://github.com/rhasspy/piper/releases/download/${PIPER_RELEASE}/piper_linux_x86_64.tar.gz" -o /tmp/piper.tar.gz \
+       && tar xzf /tmp/piper.tar.gz -C /opt/piper --strip-components=1 \
+       && curl -fsSL --retry 3 --max-time 300 "${PIPER_VOICE_BASE}/id_ID-news_tts-medium.onnx?download=true" -o /opt/piper/id_ID-news_tts-medium.onnx \
+       && curl -fsSL --retry 3 --max-time 60 "${PIPER_VOICE_BASE}/id_ID-news_tts-medium.onnx.json?download=true" -o /opt/piper/id_ID-news_tts-medium.onnx.json \
+     || ( rm -rf /opt/piper/* && echo "unduhan Piper gagal saat build; suara cadangan tidak tersedia" > /opt/piper/PIPER_UNAVAILABLE ) )
+
+FROM scratch
+COPY --from=dl /opt/piper /opt/piper

@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#1d1b24" stroke-width="1.4" opacity="0.32"/>
+    </pattern>
+    <pattern id="hatchLight" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#7a6a4c" stroke-width="1" opacity="0.35"/>
+    </pattern>
+    <pattern id="plaid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#e2a53b"/>
+      <rect x="0" y="10" width="26" height="6" fill="#c9862a" opacity="0.7"/>
+      <rect x="10" y="0" width="6" height="26" fill="#c9862a" opacity="0.7"/>
+      <line x1="0" y1="22" x2="26" y2="22" stroke="#8c3b1e" stroke-width="1.5" opacity="0.6"/>
+    </pattern>
+    <clipPath id="biruBody">
+      <path d="M270 332 C330 326 440 328 492 334 C520 337 532 356 533 390 C536 460 535 560 530 604 C527 630 510 642 482 643 C410 647 330 646 276 642 C248 640 232 626 230 598 C226 530 227 440 231 380 C233 350 246 334 270 332 Z"/>
+    </clipPath>
+    <clipPath id="torso">
+      <path d="M808 478 C840 462 920 462 952 478 C966 540 962 600 954 652 L806 652 C798 600 794 540 808 478 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- studio: dinding, rel, lantai papan -->
+  <rect width="1200" height="900" fill="#efe6d2"/>
+  <g stroke="#d8cbb0" stroke-width="3">
+    <line x1="90" y1="210" x2="90" y2="600"/><line x1="230" y1="210" x2="230" y2="600"/>
+    <line x1="370" y1="210" x2="370" y2="600"/><line x1="510" y1="210" x2="510" y2="600"/>
+    <line x1="650" y1="210" x2="650" y2="600"/><line x1="790" y1="210" x2="790" y2="600"/>
+    <line x1="930" y1="210" x2="930" y2="600"/><line x1="1070" y1="210" x2="1070" y2="600"/>
+  </g>
+  <rect x="0" y="196" width="1200" height="16" fill="#e2d6bb" stroke="#1d1b24" stroke-width="2.5"/>
+  <rect x="0" y="0" width="1200" height="40" fill="#e2d6bb"/>
+  <line x1="0" y1="40" x2="1200" y2="40" stroke="#1d1b24" stroke-width="2.5"/>
+  <rect x="0" y="600" width="1200" height="300" fill="#e8dbbd"/>
+  <line x1="0" y1="600" x2="1200" y2="600" stroke="#1d1b24" stroke-width="3"/>
+  <g stroke="#c9b48c" stroke-width="2.5">
+    <line x1="60" y1="600" x2="-140" y2="900"/><line x1="200" y1="600" x2="60" y2="900"/>
+    <line x1="340" y1="600" x2="260" y2="900"/><line x1="480" y1="600" x2="460" y2="900"/>
+    <line x1="620" y1="600" x2="660" y2="900"/><line x1="760" y1="600" x2="860" y2="900"/>
+    <line x1="900" y1="600" x2="1060" y2="900"/><line x1="1040" y1="600" x2="1260" y2="900"/>
+    <line x1="0" y1="690" x2="1200" y2="690"/><line x1="0" y1="800" x2="1200" y2="800"/>
+  </g>
+  <g stroke="#c9b48c" stroke-width="2">
+    <line x1="150" y1="690" x2="140" y2="800"/><line x1="520" y1="600" x2="518" y2="690"/>
+    <line x1="980" y1="690" x2="1000" y2="800"/><line x1="700" y1="800" x2="712" y2="900"/>
+  </g>
+
+  <!-- lampu sorot -->
+  <polygon points="140,120 70,600 470,600 210,120" fill="#fff8e4" opacity="0.55"/>
+  <line x1="175" y1="40" x2="175" y2="78" stroke="#1d1b24" stroke-width="4"/>
+  <g stroke="#1d1b24" stroke-width="4" stroke-linejoin="round">
+    <path d="M128 82 L222 82 L232 132 L118 132 Z" fill="#2b2f4a"/>
+    <rect x="132" y="128" width="86" height="14" rx="4" fill="#fff3c4"/>
+  </g>
+  <line x1="140" y1="92" x2="150" y2="122" stroke="#4a5078" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- ========== SI BIRU ========== -->
+  <ellipse cx="380" cy="748" rx="200" ry="28" fill="#d8c9a8"/>
+  <ellipse cx="380" cy="748" rx="200" ry="28" fill="url(#hatch)"/>
+
+  <!-- kaki + sepatu -->
+  <g stroke="#1d1b24" stroke-width="5" stroke-linejoin="round">
+    <rect x="300" y="628" width="44" height="100" rx="12" fill="#2c5cb3"/>
+    <rect x="416" y="628" width="44" height="100" rx="12" fill="#2c5cb3"/>
+    <path d="M286 712 C286 698 300 692 322 692 C346 692 360 700 362 716 L362 738 L284 738 Z" fill="#2b2f4a"/>
+    <path d="M400 712 C400 698 414 692 436 692 C460 692 474 700 476 716 L476 738 L398 738 Z" fill="#2b2f4a"/>
+  </g>
+  <line x1="290" y1="728" x2="358" y2="728" stroke="#f4efe2" stroke-width="5"/>
+  <line x1="404" y1="728" x2="472" y2="728" stroke="#f4efe2" stroke-width="5"/>
+
+  <!-- lengan -->
+  <g stroke="#1d1b24" stroke-width="5">
+    <rect x="166" y="474" width="82" height="42" rx="21" fill="#3b74d9" transform="rotate(32 207 495)"/>
+    <rect x="510" y="378" width="86" height="42" rx="21" fill="#3b74d9" transform="rotate(-38 553 399)"/>
+  </g>
+
+  <!-- antena -->
+  <path d="M382 332 C380 300 392 276 400 252" fill="none" stroke="#1d1b24" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="402" cy="236" r="20" fill="#e5484d" stroke="#1d1b24" stroke-width="5"/>
+  <ellipse cx="395" cy="229" rx="6" ry="4" fill="#ffffff" opacity="0.85"/>
+
+  <!-- badan -->
+  <path d="M270 332 C330 326 440 328 492 334 C520 337 532 356 533 390 C536 460 535 560 530 604 C527 630 510 642 482 643 C410 647 330 646 276 642 C248 640 232 626 230 598 C226 530 227 440 231 380 C233 350 246 334 270 332 Z" fill="#3b74d9"/>
+  <g clip-path="url(#biruBody)">
+    <path d="M462 320 C530 330 545 380 545 420 L545 660 L220 660 L220 610 C320 622 450 620 482 572 C512 520 512 400 462 320 Z" fill="#2c5cb3"/>
+    <path d="M462 320 C530 330 545 380 545 420 L545 660 L220 660 L220 610 C320 622 450 620 482 572 C512 520 512 400 462 320 Z" fill="url(#hatch)"/>
+  </g>
+  <path d="M270 332 C330 326 440 328 492 334 C520 337 532 356 533 390 C536 460 535 560 530 604 C527 630 510 642 482 643 C410 647 330 646 276 642 C248 640 232 626 230 598 C226 530 227 440 231 380 C233 350 246 334 270 332 Z" fill="none" stroke="#1d1b24" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M256 378 C258 360 266 350 288 348" fill="none" stroke="#86aef0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M252 404 L252 430" stroke="#86aef0" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- alis -->
+  <path d="M280 384 C300 370 330 368 350 378" fill="none" stroke="#1d1b24" stroke-width="7" stroke-linecap="round"/>
+  <path d="M410 378 C430 368 460 370 480 384" fill="none" stroke="#1d1b24" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- kacamata -->
+  <circle cx="320" cy="452" r="52" fill="#fbfaf4" stroke="#1d1b24" stroke-width="11"/>
+  <circle cx="440" cy="452" r="52" fill="#fbfaf4" stroke="#1d1b24" stroke-width="11"/>
+  <path d="M370 446 Q380 434 390 446" fill="none" stroke="#1d1b24" stroke-width="9" stroke-linecap="round"/>
+  <path d="M292 420 L316 410" stroke="#dbe6fa" stroke-width="8" stroke-linecap="round"/>
+  <path d="M412 420 L436 410" stroke="#dbe6fa" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="330" cy="460" r="16" fill="#1d1b24"/>
+  <circle cx="450" cy="460" r="16" fill="#1d1b24"/>
+  <circle cx="336" cy="454" r="5" fill="#ffffff"/>
+  <circle cx="456" cy="454" r="5" fill="#ffffff"/>
+
+  <!-- pipi + senyum CS -->
+  <ellipse cx="270" cy="540" rx="22" ry="12" fill="#f28a9a" opacity="0.55"/>
+  <ellipse cx="490" cy="540" rx="22" ry="12" fill="#f28a9a" opacity="0.55"/>
+  <path d="M344 548 Q380 596 416 548 Q380 562 344 548 Z" fill="#5a1f33" stroke="#1d1b24" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M364 568 Q380 580 396 568" fill="none" stroke="#e86a7e" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- tanda pengenal -->
+  <g transform="rotate(7 486 598)">
+    <rect x="460" y="568" width="54" height="66" rx="6" fill="#fbfaf4" stroke="#1d1b24" stroke-width="4"/>
+    <rect x="470" y="580" width="20" height="20" rx="3" fill="#86aef0" stroke="#1d1b24" stroke-width="2"/>
+    <line x1="470" y1="612" x2="504" y2="612" stroke="#1d1b24" stroke-width="3"/>
+    <line x1="470" y1="622" x2="496" y2="622" stroke="#1d1b24" stroke-width="3"/>
+    <rect x="478" y="560" width="18" height="12" rx="3" fill="#2b2f4a"/>
+  </g>
+
+  <!-- ========== MAS PENGIKLAN ========== -->
+  <ellipse cx="880" cy="748" rx="150" ry="24" fill="#d8c9a8"/>
+  <ellipse cx="880" cy="748" rx="150" ry="24" fill="url(#hatch)"/>
+
+  <!-- kaki jeans + sepatu -->
+  <g stroke="#1d1b24" stroke-width="5" stroke-linejoin="round">
+    <path d="M818 640 L874 640 L870 722 L826 722 Z" fill="#3d5a80"/>
+    <path d="M886 640 L942 640 L934 722 L890 722 Z" fill="#3d5a80"/>
+    <path d="M806 716 C806 704 822 700 846 700 C866 700 874 708 874 722 L874 740 L804 740 Z" fill="#f4efe2"/>
+    <path d="M888 716 C888 704 904 700 926 700 C948 700 958 708 958 724 L958 740 L886 740 Z" fill="#f4efe2"/>
+  </g>
+  <line x1="806" y1="732" x2="872" y2="732" stroke="#e5484d" stroke-width="4"/>
+  <line x1="888" y1="732" x2="956" y2="732" stroke="#e5484d" stroke-width="4"/>
+
+  <!-- badan: kaos + flanel terbuka -->
+  <path d="M808 478 C840 462 920 462 952 478 C966 540 962 600 954 652 L806 652 C798 600 794 540 808 478 Z" fill="url(#plaid)"/>
+  <g clip-path="url(#torso)">
+    <path d="M850 470 L910 470 L904 660 L856 660 Z" fill="#f6f1e6"/>
+    <path d="M920 470 L980 470 L980 660 L930 660 C944 600 940 520 920 470 Z" fill="url(#hatch)"/>
+  </g>
+  <path d="M808 478 C840 462 920 462 952 478 C966 540 962 600 954 652 L806 652 C798 600 794 540 808 478 Z" fill="none" stroke="#1d1b24" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M850 474 L856 652 M910 474 L904 652" stroke="#1d1b24" stroke-width="4"/>
+  <path d="M854 474 L880 506 L906 474" fill="#f6f1e6" stroke="#1d1b24" stroke-width="4" stroke-linejoin="round"/>
+  <!-- tali tas selempang -->
+  <path d="M822 482 L946 628" stroke="#7a4a22" stroke-width="12" stroke-linecap="round"/>
+  <path d="M822 482 L946 628" stroke="#1d1b24" stroke-width="2" stroke-dasharray="6 8"/>
+  <rect x="920" y="610" width="56" height="44" rx="8" fill="#9a5d2c" stroke="#1d1b24" stroke-width="5"/>
+  <line x1="922" y1="626" x2="974" y2="626" stroke="#1d1b24" stroke-width="4"/>
+
+  <!-- lengan kiri: dompet tebal -->
+  <path d="M812 492 C786 520 772 556 774 590" fill="none" stroke="#1d1b24" stroke-width="40" stroke-linecap="round"/>
+  <path d="M812 492 C786 520 772 556 774 590" fill="none" stroke="url(#plaid)" stroke-width="30" stroke-linecap="round"/>
+  <g transform="rotate(-12 760 610)">
+    <rect x="726" y="584" width="70" height="52" rx="8" fill="#5b3a1f" stroke="#1d1b24" stroke-width="5"/>
+    <rect x="734" y="566" width="54" height="22" fill="#6fbf73" stroke="#1d1b24" stroke-width="3"/>
+    <rect x="740" y="558" width="46" height="14" fill="#8fdf93" stroke="#1d1b24" stroke-width="3"/>
+    <line x1="726" y1="606" x2="796" y2="606" stroke="#1d1b24" stroke-width="3"/>
+    <circle cx="784" cy="616" r="5" fill="#e2a53b" stroke="#1d1b24" stroke-width="2"/>
+  </g>
+  <circle cx="776" cy="600" r="17" fill="#f2c29b" stroke="#1d1b24" stroke-width="5"/>
+
+  <!-- lengan kanan: HP terangkat -->
+  <path d="M950 494 C982 486 1000 462 1010 436" fill="none" stroke="#1d1b24" stroke-width="40" stroke-linecap="round"/>
+  <path d="M950 494 C982 486 1000 462 1010 436" fill="none" stroke="url(#plaid)" stroke-width="30" stroke-linecap="round"/>
+  <g transform="rotate(10 1030 400)">
+    <rect x="998" y="340" width="64" height="112" rx="10" fill="#1d1b24"/>
+    <rect x="1006" y="352" width="48" height="86" rx="4" fill="#e6f2ff"/>
+    <path d="M1012 424 L1024 408 L1034 414 L1048 386" fill="none" stroke="#2fa14a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1040 386 L1049 384 L1048 393" fill="none" stroke="#2fa14a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="1012" cy="432" r="17" fill="#f2c29b" stroke="#1d1b24" stroke-width="5"/>
+
+  <!-- leher + kepala -->
+  <rect x="862" y="440" width="36" height="36" fill="#e4ad85" stroke="#1d1b24" stroke-width="5"/>
+  <circle cx="778" cy="352" r="22" fill="#f2c29b" stroke="#1d1b24" stroke-width="5"/>
+  <circle cx="982" cy="352" r="22" fill="#f2c29b" stroke="#1d1b24" stroke-width="5"/>
+  <path d="M880 246 C944 246 986 292 986 352 C986 418 942 458 880 458 C818 458 774 418 774 352 C774 292 816 246 880 246 Z" fill="#f2c29b" stroke="#1d1b24" stroke-width="6"/>
+  <path d="M960 300 C990 340 986 420 930 452 C960 410 968 360 960 300 Z" fill="url(#hatch)"/>
+  <!-- rambut acak -->
+  <path d="M776 334 C766 278 806 228 864 226 C900 212 950 222 972 252 C996 270 1000 310 986 336 C972 312 950 300 930 296 C936 284 932 272 924 266 C910 286 880 292 850 290 C852 278 848 268 840 262 C826 286 800 304 776 334 Z" fill="#2b2420" stroke="#1d1b24" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M850 232 C860 214 878 206 896 210" fill="none" stroke="#4b3f37" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- alis + mata berbinar -->
+  <path d="M818 318 C832 304 852 302 866 310" fill="none" stroke="#1d1b24" stroke-width="9" stroke-linecap="round"/>
+  <path d="M894 310 C908 302 928 304 942 318" fill="none" stroke="#1d1b24" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="842" cy="352" rx="13" ry="17" fill="#1d1b24"/>
+  <ellipse cx="918" cy="352" rx="13" ry="17" fill="#1d1b24"/>
+  <circle cx="847" cy="345" r="5" fill="#ffffff"/>
+  <circle cx="923" cy="345" r="5" fill="#ffffff"/>
+  <circle cx="838" cy="360" r="2.5" fill="#ffffff"/>
+  <circle cx="914" cy="360" r="2.5" fill="#ffffff"/>
+
+  <!-- hidung, pipi, senyum lebar -->
+  <path d="M880 362 C874 376 874 384 884 386" fill="none" stroke="#b9805a" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="812" cy="392" rx="18" ry="10" fill="#f28a9a" opacity="0.55"/>
+  <ellipse cx="948" cy="392" rx="18" ry="10" fill="#f28a9a" opacity="0.55"/>
+  <path d="M836 400 Q880 452 924 400 Q880 414 836 400 Z" fill="#5a1f33" stroke="#1d1b24" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M844 404 Q880 414 916 404 L912 414 Q880 422 848 414 Z" fill="#ffffff"/>
+
+  <!-- label -->
+  <g font-family="Georgia, serif" font-size="30" fill="#1d1b24" text-anchor="middle">
+    <text x="380" y="852">Si Biru</text>
+    <text x="880" y="852">Mas Pengiklan</text>
+  </g>
+</svg>

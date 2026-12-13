@@ -1,0 +1,16 @@
+import { flagClaims, flagScript } from "../core/content/claim-check.js";
+let failed = 0;
+const ok = (c: boolean, n: string, x = "") => { console.log(`${c ? "ok  " : "FAIL"} ${n}${x ? " — " + x : ""}`); if (!c) failed++; };
+const kinds = (s: string) => flagClaims(1, s).map((f) => f.kind);
+ok(kinds("Cara ini pasti berhasil dan dijamin cuan").includes("klaim-mutlak"), "klaim mutlak");
+ok(kinds("Konversi naik 50 persen dalam seminggu").includes("angka"), "persentase");
+ok(kinds("Biayanya cuma Rp 50.000 per hari").includes("harga"), "harga");
+ok(kinds("Ini tool terbaik untuk iklan").includes("perbandingan"), "superlatif");
+ok(kinds("Cara ini bisa sembuh dari diabetes").includes("sensitif"), "topik sensitif");
+ok(flagClaims(1, "Buka Ads Manager lalu klik tombol Buat.").length === 0, "kalimat netral tidak ditandai");
+const f = flagClaims(2, "Pasti untung 100% setiap bulan, naik 3 kali lipat");
+ok(f[0].risk === "tinggi" && f.every((x) => x.beat === 2), "risiko tinggi lebih dulu + nomor beat");
+const s = flagScript([{ sceneIndex: 0, voiceOver: "Halo semuanya" }, { sceneIndex: 1, voiceOver: "Hasilnya naik 80 persen, dijamin" }]);
+ok(s.beatsWithFlags === 1 && s.byRisk.tinggi >= 1 && s.byRisk.sedang >= 1, "ringkasan naskah", JSON.stringify(s.byRisk));
+console.log(failed ? `\n${failed} GAGAL` : "\nsemua lulus");
+process.exit(failed ? 1 : 0);

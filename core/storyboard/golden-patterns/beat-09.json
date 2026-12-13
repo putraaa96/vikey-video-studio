@@ -1,0 +1,282 @@
+{
+  "version": "2.0",
+  "sceneId": "golden-beat-09",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 9,
+    "startTokenId": "vo1:t49",
+    "endTokenId": "vo1:t53",
+    "vo": "Coba sekarang, Bongkar Video Bot!"
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "opacity": 1,
+      "enter": {
+        "preset": "maskReveal",
+        "at": {
+          "tokenId": "vo1:t49",
+          "offsetMs": 0
+        },
+        "durationMs": 1050
+      },
+      "actions": [
+        {
+          "preset": "underlineDraw",
+          "at": {
+            "tokenId": "vo1:t50",
+            "offsetMs": 0
+          },
+          "durationMs": 1350
+        }
+      ],
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "heading",
+      "text": "Coba sekarang",
+      "accent": [
+        "sekarang"
+      ],
+      "fontSize": 110,
+      "color": "ink",
+      "maxLines": 3,
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 110,
+        "fontSizeAuthored": 110,
+        "lineCount": 1,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "handle",
+      "role": "content",
+      "zIndex": 20,
+      "opacity": 1,
+      "enter": {
+        "preset": "tiltSettle",
+        "at": {
+          "tokenId": "vo1:t50",
+          "offsetMs": 0
+        },
+        "durationMs": 450,
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      },
+      "actions": [],
+      "layout": {
+        "align": "left",
+        "below": "title"
+      },
+      "layoutDetached": false,
+      "type": "card",
+      "variant": "default",
+      "title": "@BongkarVideoBot",
+      "mono": [],
+      "bars": 0,
+      "resolved": {
+        "x": 66,
+        "y": 440,
+        "width": 948,
+        "height": 190,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "btn",
+      "role": "content",
+      "zIndex": 30,
+      "opacity": 1,
+      "enter": {
+        "preset": "popIn",
+        "at": {
+          "tokenId": "vo1:t50",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [
+        {
+          "preset": "lightSweep",
+          "at": {
+            "tokenId": "vo1:t51",
+            "offsetMs": 0
+          },
+          "durationMs": 1500
+        },
+        {
+          "preset": "pulse",
+          "at": {
+            "tokenId": "vo1:t52",
+            "offsetMs": 0
+          },
+          "durationMs": 800
+        }
+      ],
+      "layout": {
+        "align": "center",
+        "below": "handle",
+        "widthPct": 70
+      },
+      "layoutDetached": false,
+      "type": "button",
+      "label": "Coba sekarang →",
+      "variant": "primary",
+      "color": "accent",
+      "resolved": {
+        "x": 208,
+        "y": 690,
+        "width": 664,
+        "height": 96,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "disclaimer",
+      "role": "content",
+      "zIndex": 35,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t51",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "align": "center",
+        "below": "btn",
+        "widthPct": 85
+      },
+      "layoutDetached": false,
+      "type": "text",
+      "text": "Hasil lebih dekat ke pola referensi, tidak dijamin identik.",
+      "font": "display",
+      "fontSize": 32,
+      "color": "muted",
+      "accent": [],
+      "resolved": {
+        "x": 137,
+        "y": 846,
+        "width": 806,
+        "height": 102,
+        "rotation": 0,
+        "fontSize": 32,
+        "fontSizeAuthored": 32,
+        "lineCount": 3,
+        "textWidth": 806,
+        "textHeight": 102.4
+      }
+    },
+    {
+      "id": "caption",
+      "role": "content",
+      "zIndex": 45,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t49",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [
+        {
+          "preset": "wordPop",
+          "at": {
+            "tokenId": "vo1:t49",
+            "offsetMs": 0
+          },
+          "durationMs": 160
+        }
+      ],
+      "layout": {
+        "align": "center",
+        "below": "disclaimer"
+      },
+      "layoutDetached": false,
+      "type": "caption",
+      "startTokenId": "vo1:t49",
+      "endTokenId": "vo1:t53",
+      "accent": [],
+      "fontSize": 44,
+      "resolved": {
+        "x": 66,
+        "y": 1028,
+        "width": 948,
+        "height": 130,
+        "rotation": 0,
+        "fontSize": 44,
+        "fontSizeAuthored": 44,
+        "lineCount": 2,
+        "textWidth": 948,
+        "textHeight": 130
+      }
+    },
+    {
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "opacity": 1,
+      "enter": {
+        "preset": "fade",
+        "at": {
+          "tokenId": "vo1:t49",
+          "offsetMs": 0
+        },
+        "durationMs": 300
+      },
+      "actions": [],
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "layoutDetached": false,
+      "type": "tag",
+      "text": "BOT TELEGRAM",
+      "fontSize": 30,
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44,
+        "rotation": 0,
+        "fontSize": 30,
+        "fontSizeAuthored": 30,
+        "lineCount": 1,
+        "textWidth": 260,
+        "textHeight": 44
+      }
+    }
+  ]
+}

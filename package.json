@@ -1,0 +1,59 @@
+{
+  "name": "vikey-video-studio",
+  "version": "1.0.0",
+  "description": "Vikey Video Studio v1.0 - AI Content Factory / AI Producer for short-form video generation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev:api": "tsx watch apps/api/src/server.ts",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:base": "node scripts/deploy.mjs --base",
+    "start:api": "node dist/apps/api/src/server.js",
+    "dev:worker:agent": "tsx watch workers/agent-worker.ts",
+    "dev:worker:render": "tsx watch workers/render-worker.ts",
+    "start:worker:agent": "node dist/workers/agent-worker.js",
+    "start:worker:render": "node dist/workers/render-worker.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "prisma:validate": "prisma validate",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "echo 'lint placeholder - wire eslint if desired'",
+    "test": "node --test --loader tsx dist-test/**/*.test.js",
+    "test:offline": "tsx scripts/run-offline-tests.ts",
+    "test:full": "tsx scripts/run-offline-tests.ts --full",
+    "migrate:storyboards": "tsx scripts/migrate-storyboards.ts",
+    "dev": "tsx apps/api/src/server.ts",
+    "worker": "tsx workers/video-worker.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "@prisma/client": "^5.19.1",
+    "bullmq": "^5.12.12",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "fontkit": "^2.0.4",
+    "ioredis": "^5.4.1",
+    "node-fetch": "^3.3.2",
+    "pino": "^9.4.0",
+    "pino-pretty": "^11.2.2",
+    "sharp": "^0.33.5",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "@types/uuid": "^10.0.0",
+    "prisma": "^5.19.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

@@ -1,0 +1,925 @@
+{
+ "version": "1.0.0",
+ "note": "Katalog metafora visual kurasi (Indonesia, UMKM & iklan digital). Sumber kata kunci ID menggantikan emojibase (tak punya locale id). Ikon = nama di core/storyboard/hero-icons.ts tanpa prefiks 'ph:'.",
+ "metaphors": [
+  {
+   "id": "tumbuh",
+   "label": "pertumbuhan",
+   "triggers": [
+    "omzet",
+    "naik",
+    "tumbuh",
+    "bertambah",
+    "penjualan",
+    "berkembang",
+    "laris",
+    "meningkat",
+    "naik drastis"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "trend-up"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "roket",
+   "label": "melesat",
+   "triggers": [
+    "scaling",
+    "ekspansi",
+    "melesat",
+    "ekspor"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "rocket-launch"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "neraca",
+   "label": "untung-rugi",
+   "triggers": [
+    "untung",
+    "rugi",
+    "seimbang",
+    "bandingkan"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "scales"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "dompet",
+   "label": "biaya",
+   "triggers": [
+    "biaya",
+    "modal",
+    "hemat",
+    "anggaran",
+    "budget",
+    "top up",
+    "uang",
+    "dana",
+    "bayar iklan"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "wallet"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "uangTerbang",
+   "label": "bocor",
+   "triggers": [
+    "bocor",
+    "boros",
+    "habis",
+    "terbuang",
+    "boncos",
+    "budget habis",
+    "anggaran habis",
+    "uang habis",
+    "rugi budget",
+    "ratusan ribu"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "money"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "celengan",
+   "label": "tabungan",
+   "triggers": [
+    "nabung",
+    "tabungan",
+    "sisihkan"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "piggy-bank"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "magnet",
+   "label": "tarik pelanggan",
+   "triggers": [
+    "tarik",
+    "datang",
+    "antre",
+    "minat",
+    "balik lagi",
+    "kembali lagi",
+    "repeat order",
+    "pelanggan tetap",
+    "langganan",
+    "loyal"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "magnet",
+    "heart"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "target",
+   "label": "tepat sasaran",
+   "triggers": [
+    "sasaran",
+    "tepat",
+    "akurat",
+    "segmen",
+    "radius",
+    "audiens",
+    "audience",
+    "targeting",
+    "tepat sasaran"
+   ],
+   "emosi": "percaya",
+   "heroes": [
+    "crosshair"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "lampuIde",
+   "label": "ide",
+   "triggers": [
+    "ide",
+    "strategi",
+    "solusi",
+    "trik"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "lightbulb"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "keranjang",
+   "label": "belanja",
+   "triggers": [
+    "beli",
+    "checkout",
+    "order",
+    "keranjang",
+    "pembeli",
+    "pesanan",
+    "belanja"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "shopping-cart"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "toko",
+   "label": "toko online",
+   "triggers": [
+    "toko",
+    "jualan",
+    "buka",
+    "etalase",
+    "warung",
+    "warkop",
+    "laundry",
+    "kedai",
+    "outlet",
+    "toko online",
+    "online shop",
+    "usaha"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "storefront"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "paket",
+   "label": "stok/kirim",
+   "triggers": [
+    "stok",
+    "kirim",
+    "produk",
+    "paket",
+    "kurir",
+    "pengiriman",
+    "ongkir",
+    "barang"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "package"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "alarm",
+   "label": "telat/cepat",
+   "triggers": [
+    "telat",
+    "cepat",
+    "deadline",
+    "mepet",
+    "buruan",
+    "terlambat",
+    "tenggat",
+    "keburu"
+   ],
+   "emosi": "urgent",
+   "heroes": [
+    "alarm"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "obrolan",
+   "label": "chat/CS",
+   "triggers": [
+    "chat",
+    "balas",
+    "tanya",
+    "cs",
+    "whatsapp",
+    "wa",
+    "dm",
+    "pesan",
+    "dibalas"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "chat-circle-text",
+    "chat-circle-dots"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "megafon",
+   "label": "promosi",
+   "triggers": [
+    "iklan",
+    "promosi",
+    "campaign",
+    "sebar",
+    "ads",
+    "boost",
+    "iklannya",
+    "kampanye"
+   ],
+   "emosi": "percaya",
+   "heroes": [
+    "megaphone"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "sirene",
+   "label": "krisis",
+   "triggers": [
+    "krisis",
+    "darurat",
+    "bahaya",
+    "masalah"
+   ],
+   "emosi": "urgent",
+   "heroes": [
+    "siren"
+   ],
+   "layoutHint": "heroStamp",
+   "prefersNumber": false
+  },
+  {
+   "id": "racikan",
+   "label": "resep",
+   "triggers": [
+    "resep",
+    "formula",
+    "cara",
+    "bahan"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "flask"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "tangga",
+   "label": "bertahap",
+   "triggers": [
+    "tahap",
+    "langkah",
+    "bertahap",
+    "progres"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "steps"
+   ],
+   "layoutHint": "heroRow",
+   "prefersNumber": false
+  },
+  {
+   "id": "peta",
+   "label": "jangkauan",
+   "triggers": [
+    "jangkauan",
+    "pasar",
+    "lokasi",
+    "wilayah"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "map-trifold"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "kunci",
+   "label": "kunci",
+   "triggers": [
+    "kunci",
+    "rahasia",
+    "akses",
+    "solusi"
+   ],
+   "emosi": "percaya",
+   "heroes": [
+    "key"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "corong",
+   "label": "funnel",
+   "triggers": [
+    "funnel",
+    "seleksi",
+    "saring",
+    "alur"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "funnel"
+   ],
+   "layoutHint": "heroRow",
+   "prefersNumber": false
+  },
+  {
+   "id": "gunung",
+   "label": "tantangan",
+   "triggers": [
+    "sulit",
+    "tantangan",
+    "puncak",
+    "berat"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "mountains"
+   ],
+   "layoutHint": "heroBackdrop",
+   "prefersNumber": false
+  },
+  {
+   "id": "badai",
+   "label": "gejolak",
+   "triggers": [
+    "turun",
+    "anjlok",
+    "goyah",
+    "krisis"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "cloud-lightning"
+   ],
+   "layoutHint": "heroStamp",
+   "prefersNumber": false
+  },
+  {
+   "id": "pelangi",
+   "label": "harapan",
+   "triggers": [
+    "membaik",
+    "sembuh",
+    "harapan",
+    "cerah"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "rainbow-cloud"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "bintang",
+   "label": "rating",
+   "triggers": [
+    "rating",
+    "review",
+    "bintang",
+    "unggul",
+    "ulasan",
+    "testimoni"
+   ],
+   "emosi": "percaya",
+   "heroes": [
+    "star"
+   ],
+   "layoutHint": "heroStamp",
+   "prefersNumber": false
+  },
+  {
+   "id": "jempol",
+   "label": "disetujui",
+   "triggers": [
+    "setuju",
+    "disetujui",
+    "rekomendasi",
+    "boleh"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "thumbs-up"
+   ],
+   "layoutHint": "heroStamp",
+   "prefersNumber": false
+  },
+  {
+   "id": "jabatTangan",
+   "label": "mitra",
+   "triggers": [
+    "mitra",
+    "kolaborasi",
+    "kerja sama",
+    "sepakat"
+   ],
+   "emosi": "percaya",
+   "heroes": [
+    "handshake"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "rodaGigi",
+   "label": "otomatis",
+   "triggers": [
+    "otomatis",
+    "sistem",
+    "proses",
+    "mesin"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "gear"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "robot",
+   "label": "AI",
+   "triggers": [
+    "ai",
+    "robot",
+    "bot",
+    "otomasi"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "robot"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "ponsel",
+   "label": "mobile",
+   "triggers": [
+    "ponsel",
+    "hp",
+    "aplikasi",
+    "scroll",
+    "reels",
+    "tiktok",
+    "instagram",
+    "layar"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "device-mobile"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "amplop",
+   "label": "email",
+   "triggers": [
+    "email",
+    "kirim",
+    "follow up",
+    "sapaan"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "envelope-simple"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "lonceng",
+   "label": "notifikasi",
+   "triggers": [
+    "notifikasi",
+    "pengingat",
+    "kabar",
+    "siaga",
+    "reminder",
+    "bunyi"
+   ],
+   "emosi": "urgent",
+   "heroes": [
+    "bell-ringing"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "kalender",
+   "label": "konsisten",
+   "triggers": [
+    "jadwal",
+    "rutin",
+    "konsisten",
+    "mingguan",
+    "awal bulan",
+    "tiap hari",
+    "bulanan",
+    "hari ke"
+   ],
+   "emosi": "percaya",
+   "heroes": [
+    "calendar-check"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "jamPasir",
+   "label": "waktu terbuang",
+   "triggers": [
+    "lama",
+    "menunggu",
+    "terbuang",
+    "molor",
+    "nunggu",
+    "antre",
+    "waktu terbuang",
+    "berhari-hari"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "hourglass-medium"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "api",
+   "label": "viral",
+   "triggers": [
+    "viral",
+    "trending",
+    "ramai",
+    "panas",
+    "rame"
+   ],
+   "emosi": "urgent",
+   "heroes": [
+    "fire"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "bolaKristal",
+   "label": "prediksi",
+   "triggers": [
+    "prediksi",
+    "ramal",
+    "tren",
+    "akan",
+    "bakal",
+    "ke depan"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "eye"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "teleskop",
+   "label": "riset",
+   "triggers": [
+    "riset",
+    "teliti",
+    "temuan",
+    "cek"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "binoculars"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "koin",
+   "label": "ROI",
+   "triggers": [
+    "untung",
+    "roi",
+    "keuntungan",
+    "harga"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "coins"
+   ],
+   "layoutHint": "typographic",
+   "prefersNumber": true
+  },
+  {
+   "id": "papanSkor",
+   "label": "metrik",
+   "triggers": [
+    "metrik",
+    "kpi",
+    "skor",
+    "angka"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "clipboard-text"
+   ],
+   "layoutHint": "typographic",
+   "prefersNumber": true
+  },
+  {
+   "id": "trofi",
+   "label": "menang",
+   "triggers": [
+    "menang",
+    "juara",
+    "capai",
+    "berhasil"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "trophy"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "kompas",
+   "label": "arah",
+   "triggers": [
+    "arah",
+    "posisi",
+    "strategi",
+    "fokus"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "compass"
+   ],
+   "layoutHint": "heroRightCard",
+   "prefersNumber": false
+  },
+  {
+   "id": "kupon",
+   "label": "promo",
+   "triggers": [
+    "diskon",
+    "promo",
+    "gratis",
+    "penawaran"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "seal-percent"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "emberBocor",
+   "label": "pelanggan pergi (churn)",
+   "triggers": [
+    "hilang",
+    "churn",
+    "kabur",
+    "tinggalin",
+    "menghilang",
+    "ngilang",
+    "pergi",
+    "pindah",
+    "sebelah",
+    "kompetitor",
+    "pelanggan hilang"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "heart-break"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "jangkar",
+   "label": "stabil",
+   "triggers": [
+    "stabil",
+    "aman",
+    "andal",
+    "tepercaya"
+   ],
+   "emosi": "percaya",
+   "heroes": [
+    "anchor"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "percikan",
+   "label": "peluang",
+   "triggers": [
+    "peluang",
+    "potensi",
+    "awal",
+    "mulai"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "sparkle"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "pelanggan",
+   "label": "pelanggan",
+   "triggers": [
+    "pelanggan",
+    "pembeli",
+    "customer",
+    "konsumen",
+    "orang",
+    "klien"
+   ],
+   "emosi": "tenang",
+   "heroes": [
+    "users",
+    "user"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "sepi",
+   "label": "sepi",
+   "triggers": [
+    "sepi",
+    "krik",
+    "tidak laku",
+    "nggak laku",
+    "kosong",
+    "tak ada pembeli",
+    "nggak ada pembeli",
+    "sunyi"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "smiley-sad"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "tidakDibalas",
+   "label": "chat tak dibalas",
+   "triggers": [
+    "tidak dibalas",
+    "nggak dibalas",
+    "tak dibalas",
+    "diabaikan",
+    "cuek",
+    "lambat balas",
+    "belum dibalas"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "chat-circle-dots",
+    "x-circle"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "ditolak",
+   "label": "ditolak / jangan",
+   "triggers": [
+    "ditolak",
+    "dilarang",
+    "jangan",
+    "stop",
+    "larangan",
+    "salah",
+    "keliru",
+    "kesalahan"
+   ],
+   "emosi": "negatif",
+   "heroes": [
+    "prohibit",
+    "x-circle"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "bahagia",
+   "label": "puas",
+   "triggers": [
+    "senang",
+    "puas",
+    "bahagia",
+    "suka",
+    "betah",
+    "lega"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "smiley",
+    "heart"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  },
+  {
+   "id": "selesai",
+   "label": "beres",
+   "triggers": [
+    "selesai",
+    "beres",
+    "centang",
+    "tuntas",
+    "lunas",
+    "terkirim"
+   ],
+   "emosi": "positif",
+   "heroes": [
+    "check-circle"
+   ],
+   "layoutHint": "heroCenter",
+   "prefersNumber": false
+  }
+ ]
+}

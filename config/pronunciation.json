@@ -1,0 +1,17 @@
+{
+  "_note": "Singkatan yang dieja huruf per huruf saat TTS (Piper membaca 'CTR' sebagai kata tunggal yang aneh). Kunci dicocokkan case-insensitive dengan word-boundary. Nilai adalah ejaan lisan.",
+  "ctr": "ce te er",
+  "roi": "er o i",
+  "cpc": "ce pe ce",
+  "cpm": "ce pe em",
+  "cta": "ce te a",
+  "fyp": "ef ye pe",
+  "roas": "ro-as",
+  "ai": "ei ai",
+  "ads": "ed",
+  "cvr": "ce ve er",
+  "seo": "es e o",
+  "kpi": "ka pe i",
+  "aida": "a i da",
+  "umr": "u em er"
+}

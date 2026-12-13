@@ -1,0 +1,227 @@
+{
+  "version": "2.0",
+  "sceneId": "demo-beat-03",
+  "voiceAssetId": "vo1",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beat": {
+    "index": 3,
+    "label": "Kirim video ke bot",
+    "startTokenId": "vo1:t14",
+    "endTokenId": "vo1:t18",
+    "vo": "Kirim video referensinya ke bot,"
+  },
+  "concept": {
+    "noun": "video referensi",
+    "verb": "kirim",
+    "metaphor": "bubble video hijau masuk ke chat Telegram, centang ganda, tombol kirim berdenyut",
+    "keywordTokenId": "vo1:t15"
+  },
+  "background": {
+    "color": "bg",
+    "pattern": "dots",
+    "driftPct": 2
+  },
+  "transitionOut": {
+    "preset": "fade",
+    "durationMs": 200
+  },
+  "elements": [
+    {
+      "type": "heading",
+      "id": "title",
+      "role": "content",
+      "zIndex": 10,
+      "layout": {
+        "zone": "upper",
+        "align": "left"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 250,
+        "width": 948,
+        "height": 220
+      },
+      "text": "Kirim video referensi",
+      "accent": [
+        "video"
+      ],
+      "enter": {
+        "preset": "slideFromBottom",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t14"
+        }
+      }
+    },
+    {
+      "type": "chatWindow",
+      "id": "chat",
+      "role": "content",
+      "zIndex": 20,
+      "layout": {
+        "align": "center",
+        "below": "title"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 520,
+        "width": 948,
+        "height": 780
+      },
+      "title": "Bongkar Video Bot",
+      "subtitle": "bot",
+      "avatarLetter": "B",
+      "composerPlaceholder": "Pesan",
+      "enter": {
+        "preset": "tiltSettle",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t14",
+          "offsetMs": 100
+        },
+        "params": {
+          "fromY": 40,
+          "tiltDeg": 3
+        }
+      }
+    },
+    {
+      "type": "chatBubble",
+      "id": "video-bubble",
+      "role": "content",
+      "parentId": "chat",
+      "zIndex": 30,
+      "layout": {
+        "zone": "middle",
+        "align": "right"
+      },
+      "resolved": {
+        "x": 520,
+        "y": 700,
+        "width": 460,
+        "height": 330
+      },
+      "side": "out",
+      "kind": "video",
+      "duration": "0:28",
+      "time": "12.03",
+      "ticks": true,
+      "color": "chatOut",
+      "enter": {
+        "preset": "slideFromRight",
+        "durationMs": 450,
+        "at": {
+          "tokenId": "vo1:t15"
+        }
+      },
+      "actions": [
+        {
+          "preset": "popIn",
+          "target": "ticks",
+          "durationMs": 200,
+          "at": {
+            "tokenId": "vo1:t16"
+          }
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "id": "send",
+      "role": "content",
+      "parentId": "chat",
+      "zIndex": 30,
+      "layout": {
+        "zone": "lower",
+        "align": "right"
+      },
+      "resolved": {
+        "x": 880,
+        "y": 1190,
+        "width": 96,
+        "height": 96
+      },
+      "label": "Kirim",
+      "variant": "icon",
+      "color": "chat",
+      "enter": {
+        "preset": "fade",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t14",
+          "offsetMs": 100
+        }
+      },
+      "actions": [
+        {
+          "preset": "pulse",
+          "durationMs": 600,
+          "at": {
+            "tokenId": "vo1:t18"
+          },
+          "params": {
+            "scale": 1.12,
+            "repeat": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "caption",
+      "id": "caption",
+      "role": "content",
+      "zIndex": 40,
+      "layout": {
+        "align": "center",
+        "below": "chat"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 1380,
+        "width": 948,
+        "height": 130
+      },
+      "accent": [
+        "video"
+      ],
+      "enter": {
+        "preset": "fade",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t14"
+        }
+      },
+      "startTokenId": "vo1:t14",
+      "endTokenId": "vo1:t18"
+    },
+    {
+      "type": "tag",
+      "id": "tag",
+      "role": "decor",
+      "zIndex": 5,
+      "layout": {
+        "zone": "lower",
+        "align": "left"
+      },
+      "resolved": {
+        "x": 66,
+        "y": 1830,
+        "width": 260,
+        "height": 44
+      },
+      "text": "BOT TELEGRAM",
+      "enter": {
+        "preset": "fade",
+        "durationMs": 300,
+        "at": {
+          "tokenId": "vo1:t14"
+        }
+      }
+    }
+  ]
+}

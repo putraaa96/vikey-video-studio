@@ -1,0 +1,76 @@
+{
+  "videoId": "demo-remotion-smoke-test-lokal",
+  "styleBibleId": "explainer-cards@1.2",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "status": "READY_FOR_REVIEW",
+  "scenes": [
+    {
+      "sceneIndex": 0,
+      "durationSeconds": 4.5,
+      "vo": "Banyak orang salah paham soal Demo Remotion smoke test lokal.",
+      "concept": {
+        "noun": "kesalahpahaman",
+        "verb": "dibongkar",
+        "metaphor": "Sebuah label asumsi retak lalu terbuka menjadi alur kerja yang sebenarnya.",
+        "keywordTokenId": "demo:t0"
+      },
+      "elements": [
+        { "id": "s0-heading", "type": "heading", "role": "content", "text": "Jangan salah paham", "zone": "upper", "enter": { "preset": "slideFromBottom", "atTokenId": "demo:t0" } },
+        { "id": "s0-card", "type": "card", "role": "content", "below": "s0-heading", "variant": "accent", "title": "Asumsi keliru", "mono": ["input != output"], "enter": { "preset": "tiltSettle", "atTokenId": "demo:t2" } },
+        { "id": "s0-sticker", "type": "sticker", "role": "decor", "below": "s0-card", "variant": "stamp", "text": "BONGKAR", "subtext": "mulai dari sini", "enter": { "preset": "stampHit", "atTokenId": "demo:t4" } },
+        { "id": "s0-caption", "type": "caption", "role": "content", "below": "s0-sticker", "startTokenId": "demo:t0", "endTokenId": "demo:t8", "enter": { "preset": "fade", "atTokenId": "demo:t0" } }
+      ]
+    },
+    {
+      "sceneIndex": 1,
+      "durationSeconds": 4.9,
+      "vo": "Definisi dan kesalahpahaman umum soal Demo Remotion smoke test lokal.",
+      "concept": {
+        "noun": "definisi",
+        "verb": "dibandingkan",
+        "metaphor": "Dua kartu definisi berdampingan lalu satu kartu diberi tanda koreksi.",
+        "keywordTokenId": "demo:t10"
+      },
+      "elements": [
+        { "id": "s1-heading", "type": "heading", "role": "content", "text": "Bedakan konsepnya", "zone": "upper", "enter": { "preset": "slideFromBottom", "atTokenId": "demo:t9" } },
+        { "id": "s1-left", "type": "card", "role": "content", "below": "s1-heading", "variant": "default", "title": "Anggapan", "mono": ["salah", "sekadar gambar"], "enter": { "preset": "tiltSettle", "atTokenId": "demo:t10" } },
+        { "id": "s1-right", "type": "card", "role": "content", "rightOf": "s1-left", "variant": "accent", "title": "Fakta", "mono": ["storyboard", "→ render"], "enter": { "preset": "popIn", "atTokenId": "demo:t12" } },
+        { "id": "s1-caption", "type": "caption", "role": "content", "below": "s1-left", "startTokenId": "demo:t9", "endTokenId": "demo:t18", "enter": { "preset": "fade", "atTokenId": "demo:t9" } }
+      ]
+    },
+    {
+      "sceneIndex": 2,
+      "durationSeconds": 6.1,
+      "vo": "Untuk Demo Remotion smoke test lokal, contoh nyata yang membantah anggapan keliru itu.",
+      "concept": {
+        "noun": "contoh nyata",
+        "verb": "membantah",
+        "metaphor": "Contoh visual masuk ke kartu pembanding dan mengubah label salah menjadi hasil terukur.",
+        "keywordTokenId": "demo:t20"
+      },
+      "elements": [
+        { "id": "s2-heading", "type": "heading", "role": "content", "text": "Lihat buktinya", "zone": "upper", "enter": { "preset": "slideFromBottom", "atTokenId": "demo:t19" } },
+        { "id": "s2-card", "type": "card", "role": "content", "below": "s2-heading", "variant": "default", "title": "Contoh nyata", "mono": ["script", "storyboard", "motion"], "enter": { "preset": "tiltSettle", "atTokenId": "demo:t20" } },
+        { "id": "s2-sticker", "type": "sticker", "role": "decor", "below": "s2-card", "variant": "sticker", "text": "BUKTI", "subtext": null, "enter": { "preset": "popIn", "atTokenId": "demo:t24" } },
+        { "id": "s2-caption", "type": "caption", "role": "content", "below": "s2-sticker", "startTokenId": "demo:t19", "endTokenId": "demo:t31", "enter": { "preset": "fade", "atTokenId": "demo:t19" } }
+      ]
+    },
+    {
+      "sceneIndex": 3,
+      "durationSeconds": 5.0,
+      "vo": "Simpan video ini biar nggak lupa: Demo Remotion smoke test lokal.",
+      "concept": {
+        "noun": "video",
+        "verb": "disimpan",
+        "metaphor": "Kartu hasil akhir masuk ke rak simpan dan mendapat stempel pengingat.",
+        "keywordTokenId": "demo:t34"
+      },
+      "elements": [
+        { "id": "s3-heading", "type": "heading", "role": "content", "text": "Simpan hasilnya", "zone": "upper", "enter": { "preset": "slideFromBottom", "atTokenId": "demo:t33" } },
+        { "id": "s3-card", "type": "card", "role": "content", "below": "s3-heading", "variant": "accent", "title": "Remotion motion", "mono": ["1080 × 1920", "30 fps"], "enter": { "preset": "tiltSettle", "atTokenId": "demo:t34" } },
+        { "id": "s3-sticker", "type": "sticker", "role": "decor", "below": "s3-card", "variant": "stamp", "text": "SIMPAN", "subtext": "jangan lupa", "enter": { "preset": "stampHit", "atTokenId": "demo:t36" } },
+        { "id": "s3-caption", "type": "caption", "role": "content", "below": "s3-sticker", "startTokenId": "demo:t33", "endTokenId": "demo:t42", "enter": { "preset": "fade", "atTokenId": "demo:t33" } }
+      ]
+    }
+  ]
+}
